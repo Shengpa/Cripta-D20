@@ -87,7 +87,7 @@ li{margin-bottom:6px}
 <li>Tirá el dado y elegí para qué lado ir. Cada casillero es una categoría.</li>
 <li>Si contestás bien, ganás la medalla de esa categoría y seguís tirando, hasta tres aciertos por turno (dos en la partida corta).</li>
 <li>En la estrella elegís la categoría. En el dado, tirás de nuevo.</li>
-<li>Al juntar las medallas (tres distintas en la corta, las seis en la larga) vas por la pregunta final. Si acertás, ganaste.</li>
+<li>El primero que junta las medallas gana: tres distintas en la corta, las seis en la larga.</li>
 </ol>Cada jugador elige su nivel, así chicos y grandes juegan juntos. Mezcla combina Chicos y Grandes. Expertos tiene sus propias preguntas, bien difíciles.</details>
 </div></main>
 
@@ -553,8 +553,132 @@ Además de Uzbekistán, ¿qué país limita solo con países sin salida al mar?|
 ¿Quién dirigió Los siete samuráis?|Akira Kurosawa|Yasujiro Ozu|Kenji Mizoguchi|Hayao Miyazaki
 ¿Quién escribió El matadero?|Esteban Echeverría|Hilario Ascasubi|Eduardo Gutiérrez|Estanislao del Campo
 ¿En qué disco de Charly García está Demoliendo hoteles?|Piano Bar|Clics modernos|Yendo de la cama al living|Parte de la religión`];
+// Segunda tanda de expertos, más difícil.
+const EX2=[`¿Cómo se llama el aparato masticador de los erizos de mar?|Linterna de Aristóteles|Rádula|Probóscide|Molleja
+¿Con qué estructura raspan su alimento los caracoles?|La rádula|El quelícero|El sifón|El pedipalpo
+¿Qué hormona desencadena la muda en los insectos?|La ecdisona|La melatonina|La prolactina|La oxitocina
+¿A qué familia pertenece el panda rojo?|Ailúridos|Úrsidos|Prociónidos|Mustélidos
+¿Qué grupo reúne a perezosos, osos hormigueros y armadillos?|Xenartros|Afroterios|Lagomorfos|Monotremas
+¿Cuál es el nombre científico del ornitorrinco?|Ornithorhynchus anatinus|Tachyglossus aculeatus|Zaglossus bruijnii|Castor canadensis
+¿Cómo se llama la capa reflectante que hace brillar los ojos del gato?|Tapetum lucidum|Fóvea|Esclerótica|Humor vítreo
+¿Cuál es el nombre científico del oso de anteojos?|Tremarctos ornatus|Ursus thibetanus|Melursus ursinus|Helarctos malayanus
+¿Quién ganó el Nobel de 1973 por descifrar la danza de las abejas?|Karl von Frisch|Jean-Henri Fabre|Jane Goodall|Edward O. Wilson
+¿Qué nombre recibe una fase larvaria típica de los cangrejos?|Zoea|Trocófora|Renacuajo|Plánula
+¿Cómo se llama la larva de los corales?|Plánula|Nauplio|Ninfa|Veliger
+¿Dónde tiene su espolón venenoso el ornitorrinco macho?|En las patas traseras|En las patas delanteras|En la cola|En el pico
+¿Qué estudia la malacología?|Los moluscos|Los crustáceos|Las arañas|Las esponjas
+¿Cuál es el nombre científico del carpincho?|Hydrochoerus hydrochaeris|Myocastor coypus|Lagostomus maximus|Dolichotis patagonum
+¿Cuál es el nombre científico del bonobo?|Pan paniscus|Pan troglodytes|Pongo abelii|Gorilla beringei
+¿Cuál es el nombre científico del delfín franciscana?|Pontoporia blainvillei|Inia geoffrensis|Tursiops truncatus|Delphinus delphis
+¿Con qué órgano producen su canto las aves?|La siringe|La laringe|El buche|La quilla
+¿Cuál es el vertebrado más longevo que se conoce?|El tiburón de Groenlandia|La tortuga de Galápagos|La ballena de Groenlandia|El esturión beluga
+¿Cómo se llama el hueso de las aves formado por las clavículas fusionadas?|Fúrcula|Pigóstilo|Coracoides|Tarsometatarso
+¿Qué ave sudamericana nace con garras en las alas?|El hoatzín|El chajá|La chuña|El tero`,
+`¿Cuál es la capital de Turkmenistán?|Asjabad|Dusambé|Bakú|Ereván
+¿Cuál es la capital de Vanuatu?|Port Vila|Honiara|Apia|Nukualofa
+¿Cuál es la capital de las Comoras?|Moroni|Victoria|Port Louis|Antananarivo
+¿Cuál es la capital de Brunéi?|Bandar Seri Begawan|Dili|Putrajaya|Kuching
+¿Qué río marca la frontera entre Zambia y Zimbabue?|El Zambeze|El Limpopo|El Orange|El Congo
+¿Qué río termina en un delta interior en Botsuana?|El Okavango|El Níger|El Senegal|El Volta
+¿Cuál es el único estado de Estados Unidos cuyo nombre en inglés tiene una sola sílaba?|Maine|Utah|Ohio|Texas
+¿Qué estrecho separa Tasmania de Australia continental?|El de Bass|El de Torres|El de Cook|El de Foveaux
+¿Cuál es la montaña más alta de la isla de Nueva Guinea?|Puncak Jaya|Monte Wilhelm|Puncak Trikora|Monte Giluwe
+¿Qué territorio ruso está entre Polonia y Lituania?|Kaliningrado|Múrmansk|Pskov|Carelia
+¿Cuál es la capital de Surinam?|Paramaribo|Georgetown|Cayena|Puerto España
+¿Cuál es la moneda de Mongolia?|El tugrik|El som|El tenge|El afgani
+¿Cuál es la moneda de Vietnam?|El dong|El baht|El kip|El riel
+¿Cuál es el punto más alto de la Antártida?|El macizo Vinson|El monte Erebus|El monte Sidley|El monte Tyree
+¿En qué país está Tombuctú?|Malí|Níger|Mauritania|Chad
+¿En qué país está Samarcanda?|Uzbekistán|Turkmenistán|Irán|Tayikistán
+¿Qué lago casi desapareció al desviarse los ríos Amu Daria y Sir Daria?|El mar de Aral|El lago Baljash|El lago Urmía|El lago Van
+¿Cuál es la capital de Santa Lucía?|Castries|Kingstown|Roseau|Bridgetown
+¿Cuál es el punto más austral de África continental?|El cabo Agulhas|El cabo de Buena Esperanza|El cabo Blanco|El cabo Guardafui
+¿En qué país está la mayor parte del desierto de Danakil y el volcán Erta Ale?|Etiopía|Kenia|Sudán|Somalia`,
+`¿Qué tratado repartió el Imperio carolingio en el año 843?|El de Verdún|El de Troyes|El de Brétigny|El de Cateau-Cambrésis
+¿Qué rey inglés selló la Carta Magna?|Juan sin Tierra|Ricardo Corazón de León|Enrique II|Eduardo I
+¿En qué batalla se enfrentaron Ramsés II y los hititas?|Qadesh|Megido|Pelusio|Karkemish
+¿Quién asesinó a Jean-Paul Marat?|Charlotte Corday|Olympe de Gouges|Madame Roland|Théroigne de Méricourt
+¿En qué año fue la defenestración de Praga que desató la Guerra de los Treinta Años?|1618|1648|1555|1701
+¿Quién fue la última reina de Hawái?|Liliuokalani|Kaahumanu|Kaiulani|Kapiolani
+¿Quién presidía la Argentina durante la epidemia de fiebre amarilla de 1871?|Domingo Sarmiento|Nicolás Avellaneda|Bartolomé Mitre|Julio Argentino Roca
+¿Qué batalla de 1861 dio el triunfo a Mitre sobre la Confederación?|Pavón|Cepeda|Arroyo Grande|Ñaembé
+¿Quién fue el primer director supremo de las Provincias Unidas?|Gervasio Posadas|Juan Martín de Pueyrredón|Carlos María de Alvear|José Rondeau
+¿Quién mató al archiduque Francisco Fernando?|Gavrilo Princip|Leon Czolgosz|Nedeljko Čabrinović|Gaetano Bresci
+¿Qué emperador bizantino mandó construir la actual Santa Sofía?|Justiniano|Heraclio|Basilio II|Constantino XI
+¿Qué dinastía gobernaba China según el relato de Marco Polo?|La Yuan|La Ming|La Tang|La Qing
+¿Quién fundó el Imperio mogol en la India?|Babur|Akbar|Aurangzeb|Shah Jahan
+¿Cómo se conoce la rebelión de 1857 contra los británicos en la India?|De los cipayos|De los bóxers|De los Taiping|De los Mau Mau
+¿Quién presidía el Congreso de Tucumán el 9 de julio de 1816?|Francisco Narciso de Laprida|Juan José Paso|Tomás Godoy Cruz|Fray Justo Santa María de Oro
+¿Quién lideró la primera expedición que llegó al Polo Sur?|Roald Amundsen|Robert Falcon Scott|Ernest Shackleton|Robert Peary
+¿De qué faraona es el templo principal de Deir el-Bahari?|Hatshepsut|Nefertiti|Neferusobek|Tausert
+¿Qué emperador romano instauró la tetrarquía?|Diocleciano|Adriano|Vespasiano|Claudio
+¿Qué batalla naval de 1571 frenó a la flota otomana?|Lepanto|Actium|Préveza|Navarino
+¿A qué caudillo llamaban el Tigre de los Llanos?|Facundo Quiroga|Chacho Peñaloza|Felipe Varela|Estanislao López`,
+`¿Qué partícula transmite la interacción nuclear fuerte?|El gluon|El fotón|El bosón W|El bosón Z
+¿Qué elemento tiene el número atómico 118?|Oganesón|Teneso|Livermorio|Flerovio
+¿Qué elemento no metálico es líquido a temperatura ambiente?|El bromo|El yodo|El cloro|El azufre
+¿Qué aminoácido codifica el codón de inicio AUG?|Metionina|Triptófano|Leucina|Glicina
+¿Dónde ocurre el ciclo de Krebs en una célula animal?|En la matriz mitocondrial|En el citosol|En el núcleo|En el aparato de Golgi
+¿Cuál es la unidad de flujo magnético en el Sistema Internacional?|El weber|El tesla|El henrio|El gauss
+¿Qué ley relaciona volumen y temperatura de un gas a presión constante?|La de Charles|La de Boyle|La de Dalton|La de Henry
+¿Cuánto vale aproximadamente el número e?|2,718|1,618|2,303|1,414
+¿Cuál es el tercer número perfecto, después de 6 y 28?|496|128|256|360
+¿Qué luna de Saturno expulsa chorros de agua helada desde su polo sur?|Encélado|Mimas|Jápeto|Rea
+¿Cuál es el nombre químico de la vitamina B1?|Tiamina|Riboflavina|Niacina|Cobalamina
+¿Qué células forman la mielina en el sistema nervioso central?|Los oligodendrocitos|Las células de Schwann|Los astrocitos|La microglía
+¿Qué mineral tiene dureza 9 en la escala de Mohs?|El corindón|El topacio|El cuarzo|La apatita
+¿Quién descubrió los grupos sanguíneos ABO?|Karl Landsteiner|Robert Koch|William Harvey|Paul Ehrlich
+¿Quién demostró los teoremas de incompletitud?|Kurt Gödel|David Hilbert|Georg Cantor|Alan Turing
+¿Por explicar qué fenómeno recibió Einstein el Nobel?|El efecto fotoeléctrico|La relatividad general|El movimiento browniano|El efecto Compton
+¿Cuántos grados Celsius es el cero absoluto?|−273,15|−256,15|−300|−459,67
+¿Quién descubrió el neutrón en 1932?|James Chadwick|Ernest Rutherford|J. J. Thomson|Enrico Fermi
+¿Cuál es el gas principal de la atmósfera de Titán?|Nitrógeno|Metano|Dióxido de carbono|Hidrógeno
+¿Qué base nitrogenada es propia del ARN y no del ADN?|El uracilo|La timina|La citosina|La guanina`,
+`¿En qué ciudad se jugó la final del Mundial de Rugby 2003?|Sídney|Melbourne|Brisbane|Auckland
+¿Qué argentina ganó el US Open de tenis en 1990?|Gabriela Sabatini|Paola Suárez|Gisela Dulko|Clarisa Fernández
+¿Quién fue el goleador del Mundial 1986?|Gary Lineker|Diego Maradona|Careca|Emilio Butragueño
+¿Quién fue el goleador del primer Mundial, en 1930?|Guillermo Stábile|Pedro Cea|Carlos Peucelle|Héctor Castro
+¿Quién hizo el gol de oro en la final de la Eurocopa 1996?|Oliver Bierhoff|Jürgen Klinsmann|David Trezeguet|Andreas Möller
+¿Qué selección ganó la Eurocopa 1992 tras entrar como reemplazo?|Dinamarca|Suecia|Escocia|Grecia
+¿Con quién peleó Luis Ángel Firpo por el título mundial en 1923?|Jack Dempsey|Joe Louis|Gene Tunney|Jack Johnson
+¿Quién fue el primer boxeador argentino campeón mundial, en 1954?|Pascual Pérez|Horacio Accavallo|Santos Laciar|Nicolino Locche
+¿En qué deporte ganó la Argentina su primer oro olímpico, en 1924?|Polo|Boxeo|Remo|Natación
+¿Cuántos puntos vale la bola negra en snooker?|Siete|Seis|Cinco|Diez
+¿Qué piloto fue campeón póstumo de Fórmula 1 en 1970?|Jochen Rindt|Jim Clark|Ronnie Peterson|François Cevert
+¿Quién ganó descalzo la maratón olímpica de Roma 1960?|Abebe Bikila|Mamo Wolde|Emil Zátopek|Alain Mimoun
+¿Quién fue el capitán de Los Pumas en el Mundial 2007?|Agustín Pichot|Felipe Contepomi|Rodrigo Roncero|Ignacio Corleto
+¿Quién pateó el drop que le dio a Sudáfrica el Mundial de Rugby 1995?|Joel Stransky|François Pienaar|Andrew Mehrtens|Joost van der Westhuizen
+¿Qué tenista hombre logró dos veces el Grand Slam en un mismo año?|Rod Laver|Don Budge|Björn Borg|Roy Emerson
+¿Qué defensa de ajedrez empieza con 1.e4 c5?|La siciliana|La francesa|La Caro-Kann|La escandinava
+¿Qué club ganó la primera Copa Libertadores, en 1960?|Peñarol|Santos|Olimpia|Nacional
+¿A quién le ganó Racing la Copa Intercontinental de 1967?|Celtic|Milan|Manchester United|Benfica
+¿Dónde fueron los Juegos Olímpicos de invierno de 1994?|Lillehammer|Albertville|Nagano|Calgary
+¿Qué número lleva habitualmente el octavo en rugby de quince?|8|6|7|5`,
+`¿Quiénes firmaban juntos como H. Bustos Domecq?|Borges y Bioy Casares|Borges y Sabato|Cortázar y Bioy Casares|Borges y Marechal
+¿Quién escribió El hombre sin atributos?|Robert Musil|Thomas Mann|Hermann Broch|Joseph Roth
+¿A qué pueblo llega Juan Preciado en Pedro Páramo?|Comala|Macondo|Santa María|Luvina
+¿Quién creó la ciudad literaria de Santa María?|Juan Carlos Onetti|Mario Benedetti|Felisberto Hernández|Horacio Quiroga
+¿Quién pintó La balsa de la Medusa?|Théodore Géricault|Eugène Delacroix|Jacques-Louis David|Dominique Ingres
+¿Quién pintó El matrimonio Arnolfini?|Jan van Eyck|Rogier van der Weyden|Hans Memling|Robert Campin
+¿Quién compuso Pierrot Lunaire?|Arnold Schönberg|Anton Webern|Gustav Mahler|Paul Hindemith
+¿Quién compuso la ópera Wozzeck?|Alban Berg|Richard Strauss|Kurt Weill|Leoš Janáček
+¿Quién dirigió Stalker, de 1979?|Andréi Tarkovski|Serguéi Eisenstein|Ingmar Bergman|Serguéi Paradzhánov
+¿Quién dirigió La ciénaga, de 2001?|Lucrecia Martel|María Luisa Bemberg|Lucía Puenzo|Ana Katz
+¿Quién dirigió Crónica de un niño solo?|Leonardo Favio|Leopoldo Torre Nilsson|Fernando Solanas|Adolfo Aristarain
+¿Quién diseñó la Villa Savoye?|Le Corbusier|Ludwig Mies van der Rohe|Walter Gropius|Alvar Aalto
+¿Quién pintó Blanco sobre blanco en 1918?|Kazimir Malévich|Piet Mondrian|Vasili Kandinski|El Lissitzky
+¿Quién escribió Los siete locos?|Roberto Arlt|Eduardo Mallea|Macedonio Fernández|Raúl González Tuñón
+¿Quién escribió Adán Buenosayres?|Leopoldo Marechal|Manuel Mujica Lainez|Oliverio Girondo|Ezequiel Martínez Estrada
+¿Quién pintó Tarde de domingo en la isla de la Grande Jatte?|Georges Seurat|Paul Signac|Camille Pissarro|Auguste Renoir
+¿Quién escribió Boquitas pintadas?|Manuel Puig|Juan José Saer|Tomás Eloy Martínez|Osvaldo Soriano
+¿Quién escribió Zama?|Antonio Di Benedetto|Haroldo Conti|Rodolfo Walsh|Daniel Moyano
+¿Quién esculpió El éxtasis de santa Teresa?|Gian Lorenzo Bernini|Antonio Canova|Donatello|Benvenuto Cellini
+¿Quién lideraba la banda Pescado Rabioso?|Luis Alberto Spinetta|Pappo|Litto Nebbia|Moris`];
+// Expertos de la primera tanda que resultaron fáciles: pasan a Grandes sin cambiar de número.
+const BAJAN=new Set('0-53 0-54 0-63 0-65 0-66 0-67 0-64 0-61 0-52 1-61 1-64 1-59 1-69 1-54 1-58 1-67 1-53 2-53 2-55 2-56 2-57 2-59 2-63 2-66 2-52 2-64 2-65 2-60 2-61 2-58 3-50 3-52 3-56 3-68 3-65 3-69 3-61 3-53 3-62 3-54 3-64 4-52 4-57 4-58 4-61 4-64 4-66 4-67 4-55 4-62 5-50 5-51 5-52 5-64 5-67 5-66 5-59 5-68 5-54 5-62 5-55 5-63 5-61 5-57'.split(' '));
 // Las preguntas nuevas van siempre al final, en un bloque aparte, así las ya jugadas conservan su número.
-const Q=RAW.map((c,k)=>[c,MAS[k],['','','',EXP[k]]].flatMap(z=>z.flatMap((t,l)=>!t?[]:t.split('\n').map(x=>{const[q,...o]=x.split('|');return{l,q,o}}))));
+const Q=RAW.map((c,k)=>[c,MAS[k],['','','',EXP[k]],['','','',EX2[k]]].flatMap(z=>z.flatMap((t,l)=>!t?[]:t.split('\n').map(x=>{const[q,...o]=x.split('|');return{l,q,o}}))));
+Q.forEach((c,k)=>c.forEach((q,i)=>{if(BAJAN.has(k+'-'+i))q.l=1}));
 const T=[6,0,1,2,7,3,4,5,6,1,0,3,7,2,5,4,6,3,0,5,7,4,2,1],N=24,AN=['Carpincho','Zorro','Tucán','Pingüino'];
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),ic=n=>`<svg aria-hidden="true"><use href="#c${n}"/></svg>`,an=n=>`<svg aria-hidden="true"><use href="#a${n}"/></svg>`;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,rnd=n=>Math.floor(Math.random()*n);
@@ -563,6 +687,7 @@ let S={ph:'setup',ps:[pl(0),pl(1)],clock:false,used:[],hoy:[],goal:6,t:0,die:0,s
 const save=()=>{try{localStorage.setItem('pregunton',JSON.stringify(S))}catch{}};
 const me=()=>S.ps[S.t],name=p=>p.n.trim()||AN[p.a];
 
+const NIV=['Chicos','Grandes','Mezcla','Expertos'];
 // Tablero
 const P=document.createElementNS('http://www.w3.org/2000/svg','path'),D='M70 40C130 10 160 60 215 38C270 15 335 35 328 95C322 145 345 175 326 225C308 275 345 310 318 355C290 400 235 370 185 384C130 400 60 402 36 350C15 300 50 270 34 215C20 165 45 140 30 100C25 70 40 52 70 40Z';
 P.setAttribute('d',D);const LEN=P.getTotalLength(),XY=T.map((_,i)=>{const p=P.getPointAtLength(LEN*i/N);return[p.x,p.y]});
@@ -582,14 +707,14 @@ function draw(){
  if(S.ph==='setup')return drawSetup();
  drawBoard();const p=me(),full=p.m.length>=S.goal;
  $('say').innerHTML=an(p.a)+`<span>${esc(name(p))}: ${busy?'en camino…':S.ph==='move'?`sacaste ${S.die}, ¿para dónde vas?`:S.ph==='pick'?'elegí la categoría':full?'¡ya tenés las medallas!':S.again?'tirá de nuevo':'te toca tirar'}</span>`;
- $('act').innerHTML=busy?'':S.ph==='move'?`<div class="two">${cbtn(T[(p.pos+N-S.die)%N],'data-m="-1"','<span aria-label="Hacia atrás">◀</span>')}${cbtn(T[(p.pos+S.die)%N],'data-m="1"','','<span aria-label="Hacia adelante">▶</span>')}</div>`:S.ph==='pick'?`<div class="two">${[0,1,2,3,4,5].map(c=>cbtn(c,`data-c="${c}"`,'',p.m.includes(c)?'<span aria-label="ya la tenés">✓</span>':'')).join('')}</div>`:S.ph==='roll'?`<button class="go" id="roll">${full?'Ir a la pregunta final':'Tirar el dado'}</button>`:'';
+ $('act').innerHTML=busy?'':S.ph==='move'?`<div class="two">${cbtn(T[(p.pos+N-S.die)%N],'data-m="-1"','<span aria-label="Hacia atrás">◀</span>')}${cbtn(T[(p.pos+S.die)%N],'data-m="1"','','<span aria-label="Hacia adelante">▶</span>')}</div>`:S.ph==='pick'?`<div class="two">${[0,1,2,3,4,5].map(c=>cbtn(c,`data-c="${c}"`,'',p.m.includes(c)?'<span aria-label="ya la tenés">✓</span>':'')).join('')}</div>`:S.ph==='roll'?`<button class="go" id="roll">${full?'¡Ganaste! Ver resultado':'Tirar el dado'}</button>`:'';
  $('score').innerHTML=S.ps.map((o,i)=>`<div class="sc ${i===S.t?'on':''}">${an(o.a)}<b>${esc(name(o))}</b><span class="md" role="img" aria-label="${o.m.length} de ${S.goal} medallas">${(S.goal===6?[0,1,2,3,4,5]:[...o.m,-1,-1,-1].slice(0,S.goal)).map(c=>`<i ${o.m.includes(c)?`style="background:${CATS[c][1]}"`:''}>${o.m.includes(c)?ic(c):''}</i>`).join('')}</span></div>`).join('');
  $('quit').textContent=quitAsk?'¿Seguro? Tocá otra vez para terminar':'Terminar partida';
  drawQ();
 }
 function drawSetup(){
  closeQ();
- $('rows').innerHTML=S.ps.map((p,i)=>`<div class="pl">${an(p.a)}<input id="n${i}" maxlength="14" aria-label="Nombre del jugador ${i+1}" placeholder="${AN[p.a]}" value="${esc(p.n)}" autocomplete="off"><select id="l${i}" aria-label="Nivel">${['Chicos','Grandes','Mezcla','Expertos'].map((t,k)=>`<option value="${k}" ${p.l===k?'selected':''}>${t}</option>`).join('')}</select>${S.ps.length>1?`<button data-x="${i}" aria-label="Quitar jugador ${i+1}">×</button>`:'<span></span>'}</div>`).join('');
+ $('rows').innerHTML=S.ps.map((p,i)=>`<div class="pl">${an(p.a)}<input id="n${i}" maxlength="14" aria-label="Nombre del jugador ${i+1}" placeholder="${AN[p.a]}" value="${esc(p.n)}" autocomplete="off"><select id="l${i}" aria-label="Nivel">${NIV.map((t,k)=>`<option value="${k}" ${p.l===k?'selected':''}>${t}</option>`).join('')}</select>${S.ps.length>1?`<button data-x="${i}" aria-label="Quitar jugador ${i+1}">×</button>`:'<span></span>'}</div>`).join('');
  $('add').hidden=S.ps.length>3;$('clock').checked=S.clock;$(S.goal===3?'g3':'g6').checked=true;
 }
 // Preguntas
@@ -612,9 +737,9 @@ function drawQ(){
  if(S.ph!=='q'&&S.ph!=='win')return closeQ();
  const p=me(),d=$('dlg');
  if(S.ph==='win'){clearInterval(tick);d.style.setProperty('--c','#c9431b');$('q').className='q win';
-  $('q').innerHTML=an(p.a)+`<h2 style="margin:0">¡Ganó ${esc(name(p))}!</h2><div>${S.ps.map(o=>`${esc(name(o))}: ${o.ok} bien de ${o.tot}`).join('<br>')}</div><button class="next" id="again">Jugar otra</button>`}
+  $('q').innerHTML=an(p.a)+`<h2 style="margin:0">¡Ganaste, ${esc(name(p))}!</h2><div class="big" style="font-size:22px">Juntaste las ${S.goal} medallas</div><div>${S.ps.map(o=>`${esc(name(o))}: ${o.ok} bien de ${o.tot}`).join('<br>')}</div><button class="next" id="again">Jugar otra</button>`}
  else{const{c,i,o,fin,a}=S.q,q=Q[c][i],done=a!==null,ok=a===0;d.style.setProperty('--c',CATS[c][1]);$('q').className='q';
-  $('q').innerHTML=`<header>${ic(c)}<span>${fin?'Pregunta final: ':''}${CATS[c][0]}</span><span>${esc(name(p))}</span></header>${S.clock&&!done?'<div class="bar"><i id="tb"></i></div>':''}<h2>${esc(q.q)}</h2>${o.map(k=>`<button class="o ${done?k===0?'ok':k===a?'no':'':''}" data-o="${k}" ${done?'disabled':''}>${esc(q.o[k])}</button>`).join('')}${done?`<div class="big" style="font-size:24px" role="status">${ok?S.won?'¡Correcto! Ganaste la medalla.':'¡Correcto!':a===-1?'Se acabó el tiempo.':'No era esa.'}</div><button class="next" id="next">Seguir</button>`:''}`;
+  $('q').innerHTML=`<header>${ic(c)}<span>${fin?'Pregunta final: ':''}${CATS[c][0]}</span><span>${esc(name(p))} · ${NIV[p.l]}</span></header>${S.clock&&!done?'<div class="bar"><i id="tb"></i></div>':''}<h2>${esc(q.q)}</h2>${o.map(k=>`<button class="o ${done?k===0?'ok':k===a?'no':'':''}" data-o="${k}" ${done?'disabled':''}>${esc(q.o[k])}</button>`).join('')}${done?`<div class="big" style="font-size:24px" role="status">${ok?p.m.length>=S.goal?'¡Correcto! ¡Juntaste todas las medallas!':S.won?'¡Correcto! Ganaste la medalla.':'¡Correcto!':a===-1?'Se acabó el tiempo.':'No era esa.'}</div><button class="next" id="next">${ok&&p.m.length>=S.goal?'¡Ganaste! Ver resultado':'Seguir'}</button>`:''}`;
   clearInterval(tick);
   if(S.clock&&!done){const end=Date.now()+30000;tick=setInterval(()=>{const r=end-Date.now();if(r<=0)answer(-1);else $('tb').style.width=r/300+'%'},200)}}
  if(!d.open)d.showModal();
@@ -627,7 +752,7 @@ function answer(a){
 }
 function next(){
  const ok=S.q.a===0,p=me();
- if(ok&&S.q.fin){S.ph='win';save();return draw()}
+ if(ok&&(S.q.fin||p.m.length>=S.goal)){S.ph='win';save();return draw()}
  S.die=0;S.q=null;S.ph='roll';S.again=ok&&S.st<(S.goal===3?2:3);
  if(!S.again){S.t=(S.t+1)%S.ps.length;S.st=0}
  save();draw();
@@ -635,7 +760,7 @@ function next(){
 // Dado y movimiento
 function roll(){
  if(busy||S.ph!=='roll')return;
- if(me().m.length>=S.goal)return ask(rnd(6),true);
+ if(me().m.length>=S.goal){S.ph='win';save();return draw()}
  const f=1+rnd(6);let k=calm?0:8;busy=true;draw();
  const go=()=>{if(k-->0){S.die=1+rnd(6);drawBoard();setTimeout(go,70)}else{S.die=f;busy=false;S.ph='move';save();draw()}};go();
 }
@@ -649,7 +774,7 @@ function move(d){
 document.addEventListener('click',e=>{
  const b=e.target.closest('button,.tgt');if(!b)return;const d=b.dataset;
  if(quitAsk&&b.id!=='quit')quitAsk=0;
- if(b.id==='add'){const a=[0,1,2,3].find(x=>!S.ps.some(p=>p.a===x));S.ps.push(pl(a));save();draw()}
+ if(b.id==='add'){const a=[0,1,2,3].find(x=>!S.ps.some(p=>p.a===x));S.ps.push({...pl(a),l:S.ps[S.ps.length-1].l});save();draw()}
  else if(d.x){S.ps.splice(+d.x,1);save();draw()}
  else if(b.id==='start'){Object.assign(S,{ph:'roll',hoy:[],t:0,st:0,die:0,q:null,again:false});S.ps=S.ps.map(p=>({...pl(p.a),n:p.n,l:p.l}));save();draw();scrollTo(0,0)}
  else if(b.id==='roll')roll();
