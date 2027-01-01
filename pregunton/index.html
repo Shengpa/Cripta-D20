@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El Preguntón</title>
+<meta name="claude:search" content="Juego de mesa de preguntas y respuestas en español para 1 a 4 jugadores que se pasan el celular. Se tira el dado, se elige para qué lado avanzar y se contestan preguntas de Animales, Geografía, Historia, Ciencia, Deportes y Arte para juntar seis medallas. Tablero ilustrado en una pradera con fichas de animales. Trivia, quiz familiar, juego de preguntas.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Preguntón">
+<meta name="theme-color" content="#ffcf4a">
+<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#ffcf4a;--ink:#2b1a0e;--card:#fffaf0;--line:#2b1a0e;--grass:#86c95a;--grass2:#6bb348;--road:#f7e3b0;--water:#5fc4e6;--btn:#d93a1f;--k0:#d9c79d;--k1:#fff;--k2:#ff8a4c;--k3:#ffd98a;--k4:#d9a25a;--k5:#e5d9bc}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b2440;--ink:#fff4d6;--card:#2a3558;--line:#0e1428;--grass:#2f6148;--grass2:#264f3d;--road:#8d8468;--water:#2f6f9c;--btn:#d93a1f;--k0:#4a5785;--k1:#1f2947;--k2:#141b38;--k3:#4b4a86;--k4:#3b4a7a;--k5:#1b2440}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b2440;--ink:#fff4d6;--card:#2a3558;--line:#0e1428;--grass:#2f6148;--grass2:#264f3d;--road:#8d8468;--water:#2f6f9c;--btn:#d93a1f;--k0:#4a5785;--k1:#1f2947;--k2:#141b38;--k3:#4b4a86;--k4:#3b4a7a;--k5:#1b2440}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;background:var(--bg);color:var(--ink);font:600 16px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{min-height:48px;border:0;border-radius:14px;padding:10px 16px;cursor:pointer;font-weight:800;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.go{background:var(--btn);color:#fff;font-size:20px;width:100%;min-height:56px;box-shadow:0 4px 0 #8f2210}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 #8f2210}
+.soft{background:var(--card)}
+svg{display:block}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="a0" viewBox="0 0 40 40"><circle cx="10" cy="10" r="4.5" fill="#74461f"/><circle cx="30" cy="10" r="4.5" fill="#74461f"/><rect x="6" y="8" width="28" height="27" rx="12" fill="#b47a45"/><path d="M20 8h2a12 12 0 0 1 12 12v3a12 12 0 0 1-12 12h-2z" fill="#9c6636"/><rect x="11" y="20" width="18" height="14" rx="6.5" fill="#7d4e28"/><circle cx="17" cy="25" r="1.6" fill="#2b1a0e"/><circle cx="23" cy="25" r="1.6" fill="#2b1a0e"/><path d="M17 30q3 2 6 0" stroke="#2b1a0e" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="12.5" cy="17" r="2.1" fill="#1c1008"/><circle cx="27.5" cy="17" r="2.1" fill="#1c1008"/><circle cx="13.2" cy="16.3" r=".7" fill="#fff"/><circle cx="28.2" cy="16.3" r=".7" fill="#fff"/></symbol>
+<symbol id="a1" viewBox="0 0 40 40"><path d="M5 4l12 8-9 11zM35 4l-12 8 9 11z" fill="#d9601a"/><path d="M8 8l5 4-3 5zM32 8l-5 4 3 5z" fill="#3a1d10"/><path d="M20 9c10 0 15 6 15 13 0 5-9 9-15 15C14 31 5 27 5 22 5 15 10 9 20 9z" fill="#f07a26"/><path d="M5 22c6-1 11 2 15 9 4-7 9-10 15-9 0 5-9 9-15 15C14 31 5 27 5 22z" fill="#fff3e0"/><circle cx="13.5" cy="19" r="2.1" fill="#1c1008"/><circle cx="26.5" cy="19" r="2.1" fill="#1c1008"/><circle cx="14.2" cy="18.3" r=".7" fill="#fff"/><circle cx="27.2" cy="18.3" r=".7" fill="#fff"/><ellipse cx="20" cy="33.5" rx="3" ry="2.4" fill="#1c1008"/></symbol>
+<symbol id="a2" viewBox="0 0 40 40"><circle cx="15" cy="20" r="13" fill="#23222e"/><path d="M6 25a10 8 0 0 0 18 0q-9-7-18 0z" fill="#fff6df"/><path d="M19 13C29 8 39 14 38 27c-3-5-9-6-18-5z" fill="#ffa51f"/><path d="M20 22c9-1 15 0 18 5-5-1-12 1-18-1z" fill="#dc6a10"/><path d="M34 15c3 3 4 7 4 12-2-3-4-4-6-4.600z" fill="#23222e"/><circle cx="15" cy="16" r="4.6" fill="#2fa6d6"/><circle cx="15" cy="16" r="2.4" fill="#111"/><circle cx="15.900" cy="15.200" r=".8" fill="#fff"/></symbol>
+<symbol id="a3" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#2d3e63"/><path d="M20 4a16 16 0 0 1 0 32z" fill="#223052"/><path d="M20 15c3-5 12-4 12 4 0 8-6 14-12 14S8 27 8 19c0-8 9-9 12-4z" fill="#fff"/><circle cx="14.500" cy="19" r="2.100" fill="#111"/><circle cx="25.500" cy="19" r="2.100" fill="#111"/><circle cx="15.200" cy="18.300" r=".7" fill="#fff"/><circle cx="26.200" cy="18.300" r=".7" fill="#fff"/><path d="M15.500 23h9L20 29z" fill="#ff9d1f"/><path d="M15.500 23h9L20 25.500z" fill="#ffc04d"/></symbol>
+<symbol id="c0" viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="5" ry="4.200"/><ellipse cx="5" cy="11" rx="2" ry="2.700"/><ellipse cx="9.400" cy="6.500" rx="2" ry="2.900"/><ellipse cx="14.600" cy="6.500" rx="2" ry="2.900"/><ellipse cx="19" cy="11" rx="2" ry="2.700"/></symbol>
+<symbol id="c1" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></g></symbol>
+<symbol id="c2" viewBox="0 0 24 24"><path d="M12 2l10 5v2H2V7zM4 10h3v8H4zM10.500 10h3v8h-3zM17 10h3v8h-3zM2 19h20v3H2z"/></symbol>
+<symbol id="c3" viewBox="0 0 24 24"><path d="M8 2h8v2h-1v5l6 10a2 2 0 0 1-2 3H5a2 2 0 0 1-2-3L9 9V4H8zm3 2v6l-3 5h8l-3-5V4z" fill-rule="evenodd"/></symbol>
+<symbol id="c4" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8l4 3-1.500 4.500h-5L8 11z"/><path d="M12 8V3M16 11l5-1.500M14.500 15.500L17.500 20M9.500 15.500L6.500 20M8 11L3 9.500" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="c5" viewBox="0 0 24 24"><path d="M8 4l13-2v14.500a3.500 3 0 1 1-2.500-2.900V7L10.500 8.300V19A3.500 3 0 1 1 8 16.100z"/></symbol>
+<symbol id="c6" viewBox="0 0 24 24"><path d="M12 1.500l3.200 6.700 7.300 1-5.300 5.100 1.300 7.300L12 18l-6.500 3.600 1.300-7.300L1.500 9.200l7.300-1z"/></symbol>
+<symbol id="c7" viewBox="0 0 24 24"><path d="M5 2h14a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3zm2.500 3.500a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm4.500 4.500a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm4.500 4.500a2 2 0 1 0 0 4 2 2 0 0 0 0-4z" fill-rule="evenodd"/></symbol>
+</defs></svg>
+
+<style>
+#setup{min-height:100vh}
+#hero{width:100%;height:clamp(230px,70vw,360px)}
+.wrap{max-width:620px;margin:auto;padding:0 16px 40px}
+#setup h1{font-size:clamp(40px,12vw,52px);margin:16px 0 6px}
+#rows{display:grid;gap:10px;margin:16px 0 10px}
+.pl{display:grid;grid-template-columns:52px minmax(0,1fr) 112px 44px;gap:8px;align-items:center;background:var(--card);border-radius:18px;padding:8px}
+.pl svg{width:48px;height:48px}
+.pl input,.pl select{width:100%;height:46px;border-radius:10px;border:2px solid var(--k0);background:var(--k1);padding:0 8px;font-size:16px}
+.pl button{padding:0;min-height:44px;background:none;font-size:24px}
+.opts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.chk{display:flex;gap:10px;align-items:center;min-height:48px}.chk input{width:24px;height:24px;accent-color:var(--btn)}
+#dur{border:0;padding:0;margin:0 0 10px;display:grid;grid-template-columns:1fr 1fr;gap:10px}#dur legend{font-weight:800;padding:0 0 6px}
+#dur label{position:relative;cursor:pointer}#dur input{position:absolute;opacity:0;inset:0}#dur span{display:block;background:var(--card);border-radius:14px;padding:8px 14px;border:3px solid transparent}#dur b{display:block;font-size:18px}#dur input:checked+span{border-color:var(--btn)}#dur input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+details{margin-top:18px}summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+li{margin-bottom:6px}
+</style>
+<main id="setup">
+<svg id="hero" viewBox="0 0 600 340" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Un carpincho, un zorro, un tucán y un pingüino en una pradera">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--k2)"/><stop offset="1" style="stop-color:var(--k3)"/></linearGradient></defs>
+<rect width="600" height="340" fill="url(#sky)"/>
+<circle cx="420" cy="110" r="62" fill="#fff3c4"/>
+<path d="M0 220Q90 130 190 200T390 180T600 210V340H0z" style="fill:var(--k4)"/>
+<path d="M0 260Q140 180 300 245T600 235V340H0z" fill="var(--grass)"/>
+<path d="M0 315Q200 270 340 300T600 285V340H0z" fill="var(--grass2)"/>
+<path d="M250 340Q300 300 270 275T320 240" stroke="var(--road)" stroke-width="26" fill="none"/>
+<g fill="#00000030"><ellipse cx="150" cy="308" rx="52" ry="9"/><ellipse cx="258" cy="318" rx="52" ry="9"/><ellipse cx="368" cy="312" rx="50" ry="9"/><ellipse cx="470" cy="304" rx="46" ry="9"/></g>
+<use href="#a0" x="92" y="190" width="120" height="120"/><use href="#a1" x="200" y="200" width="118" height="118"/><use href="#a2" x="310" y="198" width="116" height="116"/><use href="#a3" x="418" y="198" width="106" height="106"/>
+</svg>
+<div class="wrap">
+<h1>El Preguntón</h1>
+<div>Juntá medallas contestando preguntas. Pasen el celular en cada turno.</div>
+<div id="rows"></div>
+<fieldset id="dur"><legend>Duración</legend><label><input type="radio" name="g" id="g3" value="3"><span><b>Corta</b>3 medallas</span></label><label><input type="radio" name="g" id="g6" value="6" checked><span><b>Larga</b>6 medallas</span></label></fieldset>
+<div class="opts"><button class="soft" id="add">Agregar jugador</button><label class="chk"><input type="checkbox" id="clock"> Reloj de 30 segundos</label></div>
+<button class="go" id="start">Empezar a jugar</button>
+<button class="soft" id="inst" style="width:100%;margin-top:14px" hidden>Instalar en este celular</button>
+<p id="ios" hidden>Para instalarlo en iPhone: abrí este link en Safari, tocá Compartir y elegí "Agregar a inicio".</p>
+<details><summary>Cómo se juega</summary><ol>
+<li>Tirá el dado y elegí para qué lado ir. Cada casillero es una categoría.</li>
+<li>Si contestás bien, ganás la medalla de esa categoría y seguís tirando, hasta tres aciertos por turno (dos en la partida corta).</li>
+<li>En la estrella elegís la categoría. En el dado, tirás de nuevo.</li>
+<li>Al juntar las medallas (tres distintas en la corta, las seis en la larga) vas por la pregunta final. Si acertás, ganaste.</li>
+</ol>Cada jugador elige su nivel, así chicos y grandes juegan juntos. Mezcla combina Chicos y Grandes. Expertos tiene sus propias preguntas, bien difíciles.</details>
+</div></main>
+
+<style>
+#game{max-width:1040px;margin:auto;padding:10px 12px 30px;display:grid;gap:12px}
+#board{width:100%;max-width:500px;margin:auto;touch-action:manipulation}
+#board text{font-family:"Lilita One",sans-serif}
+.tgt{cursor:pointer}.ring{fill:none;stroke:var(--ink);stroke-width:4;animation:p .8s infinite alternate}
+@keyframes p{to{stroke-width:8}}
+#say{font-size:24px;display:flex;gap:10px;align-items:center;margin-bottom:10px}#say svg{width:44px;height:44px;flex:none}
+#act{display:grid;gap:10px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat{color:#fff;min-height:56px;display:flex;align-items:center;justify-content:center;gap:8px;text-align:left;line-height:1.15}.cat svg{width:24px;height:24px;flex:none;fill:currentColor}
+#score{display:grid;gap:8px;margin-top:14px}
+.sc{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--card);border-radius:14px;padding:6px 10px}
+.sc.on{box-shadow:0 0 0 3px var(--btn)}.sc>svg{width:34px;height:34px}.sc b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.md{display:flex;gap:3px}.md i{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--k5)}.md svg{width:15px;height:15px;fill:currentColor}
+#quit{background:none;text-decoration:underline;justify-self:start;padding-left:0;margin-top:8px}
+@media(min-width:820px){#game{grid-template-columns:minmax(0,1fr) 380px;align-items:center;min-height:100vh}#board{max-width:min(560px,82vh)}}
+</style>
+<main id="game" hidden>
+<svg id="board" viewBox="0 0 360 424" role="img" aria-label="Tablero"></svg>
+<div><div id="say" class="big" aria-live="polite"></div><div id="act"></div><div id="score"></div><button id="quit">Terminar partida</button></div>
+</main>
+
+<style>
+dialog{border:0;padding:0;width:100%;max-width:560px;max-height:none;height:100%;margin:auto;background:var(--c);color:#fff}
+dialog::backdrop{background:#000a}
+@media(min-width:600px){dialog{height:fit-content;border-radius:24px}}
+.q{min-height:100%;padding:20px 18px 26px;display:flex;flex-direction:column;gap:12px}
+.q header{display:flex;align-items:center;gap:10px;font-weight:800}.q header svg{width:40px;height:40px;fill:currentColor}.q header span:last-child{margin-left:auto}
+.q h2{font-size:clamp(25px,7vw,32px);margin:auto 0;padding:14px 0;line-height:1.15}
+.o{background:#fff;color:#2b1a0e;text-align:left;font-size:18px;min-height:56px;width:100%}
+.o.ok{background:#c9f2b0;box-shadow:inset 0 0 0 4px #2c7a1d}.o.no{background:#ffd0c4;box-shadow:inset 0 0 0 4px #b3260e}.o:disabled{cursor:default;color:#2b1a0e}
+.bar{height:10px;border-radius:9px;background:#0004;overflow:hidden}.bar i{display:block;height:100%;background:#fff;width:100%}
+.q .next{background:#2b1a0e;color:#fff;font-size:19px;min-height:56px}
+.win{text-align:center;align-items:center;justify-content:center}.win>svg{width:180px;height:180px}
+</style>
+<dialog id="dlg" aria-label="Pregunta"><div class="q" id="q"></div></dialog>
+
+<script>
+{
+const CATS=[['Animales','#c9431b'],['Geografía','#14789c'],['Historia','#8f5f10'],['Ciencia','#6d45b8'],['Deportes','#2a7a3b'],['Arte','#bd2f76'],['Comodín','#2b1a0e'],['Tirá de nuevo','#555b70']];
+// Cada línea: pregunta|correcta|incorrecta|incorrecta|incorrecta. Primero nivel chicos, después nivel grandes.
+const RAW=[
+[`¿Cuál es el animal terrestre más rápido?|El guepardo|El león|El caballo|El galgo
+¿Cuántas patas tiene una araña?|Ocho|Seis|Diez|Doce
+¿Cuál es el animal más grande del mundo?|La ballena azul|El elefante africano|El tiburón ballena|La jirafa
+¿Qué come principalmente el panda gigante?|Bambú|Eucalipto|Pescado|Frutos secos
+¿Cuál es el roedor más grande del mundo?|El carpincho|El castor|La vizcacha|El coipo
+¿Cómo se llama la cría de la vaca?|Ternero|Potrillo|Cordero|Lechón
+¿Cuál de estos animales es un mamífero?|El delfín|El tiburón|El pingüino|El cocodrilo
+¿Qué animal produce la miel?|La abeja|La mariposa|La hormiga|El grillo
+¿Dónde lleva la mamá canguro a su cría?|En una bolsa en la panza|En la boca|En la cola|Sobre la cabeza
+¿Qué animal cambia de color para comunicarse y camuflarse?|El camaleón|El sapo|El conejo|El topo
+¿Cuál de estas aves no puede volar?|El ñandú|El hornero|El cóndor|La gaviota
+¿Con qué fabrica su nido el hornero?|Con barro|Con piedras|Con caracoles|Con hielo
+¿En qué se convierte una oruga?|En mariposa|En escarabajo|En lombriz|En araña
+¿Qué animal tiene el cuello más largo?|La jirafa|El camello|El cisne|El avestruz
+¿Cómo se llama el sonido que hace el caballo?|Relincho|Rebuzno|Mugido|Balido`,
+`¿Cuántos corazones tiene un pulpo?|Tres|Uno|Dos|Cinco
+¿Cuál es el único mamífero capaz de volar activamente?|El murciélago|La ardilla voladora|El colugo|El petauro
+¿Qué mamífero pone huevos?|El ornitorrinco|El armadillo|El canguro|El perezoso
+¿De qué está hecho el cuerno del rinoceronte?|Queratina|Hueso|Marfil|Cartílago
+¿A qué grupo pertenece el axolote?|Anfibios|Reptiles|Peces|Moluscos
+¿Qué especie de pingüino es la más grande?|Emperador|Rey|Magallanes|Papúa
+¿En qué animal es el macho el que lleva los huevos en una bolsa?|El caballito de mar|El pulpo|El salmón|La raya
+¿Qué gran felino es el más grande de América?|El yaguareté|El puma|El ocelote|El lince
+¿Cuántas vértebras cervicales tiene normalmente una jirafa?|Siete|Doce|Catorce|Veintiuna
+¿Cuál es el pez más grande del mundo?|El tiburón ballena|El tiburón blanco|El pez luna|La manta gigante
+¿De qué color es la piel del oso polar, debajo del pelo?|Negra|Blanca|Rosada|Gris clara
+¿Qué estudia la ornitología?|Las aves|Los insectos|Los peces|Los reptiles
+¿Qué animal es el pariente vivo más cercano del elefante entre estos?|El manatí|El hipopótamo|El rinoceronte|El tapir
+¿Qué ballena vuelve cada año a Península Valdés para reproducirse?|La ballena franca austral|La ballena azul|El cachalote|La ballena de Groenlandia
+¿Qué animal tiene caca con forma de cubo?|El wombat|El koala|El castor|El erizo`],
+[`¿Cuál es la capital de Francia?|París|Lyon|Roma|Bruselas
+¿En qué continente está Egipto?|África|Asia|Europa|Oceanía
+¿Cuál es el océano más grande?|El Pacífico|El Atlántico|El Índico|El Ártico
+¿Cuál es la montaña más alta de América?|El Aconcagua|El Chimborazo|El Fitz Roy|El Denali
+¿En qué provincia argentina está el glaciar Perito Moreno?|Santa Cruz|Chubut|Neuquén|Río Negro
+¿Qué país tiene forma de bota?|Italia|Portugal|Grecia|Noruega
+¿Cuál es la capital de Brasil?|Brasilia|Río de Janeiro|San Pablo|Salvador
+¿Qué idioma se habla en Brasil?|Portugués|Español|Italiano|Francés
+¿En qué provincia argentina están las Cataratas del Iguazú?|Misiones|Corrientes|Formosa|Entre Ríos
+¿En qué país están las pirámides de Guiza?|Egipto|México|Perú|Marruecos
+¿Cuál es el país más grande del mundo?|Rusia|China|Canadá|Brasil
+¿Cuál es la capital de Uruguay?|Montevideo|Punta del Este|Colonia|Asunción
+¿Qué cordillera separa la Argentina de Chile?|Los Andes|Los Alpes|El Himalaya|Los Pirineos
+¿En qué país está la Torre de Pisa?|Italia|Francia|España|Alemania
+¿Cuál es la capital de la provincia de Buenos Aires?|La Plata|Mar del Plata|Bahía Blanca|Tandil`,
+`¿Cuál es la capital de Australia?|Canberra|Sídney|Melbourne|Perth
+¿Cuál es el país más chico del mundo?|Ciudad del Vaticano|Mónaco|San Marino|Liechtenstein
+¿Cuál es la capital de Canadá?|Ottawa|Toronto|Montreal|Vancouver
+¿Qué ríos atraviesan Londres, París y Viena, en ese orden?|Támesis, Sena, Danubio|Támesis, Loira, Rin|Severn, Sena, Elba|Támesis, Ródano, Danubio
+¿Qué estrecho separa Europa de África?|Gibraltar|Bósforo|Ormuz|Bering
+¿Cuál es la capital de Turquía?|Ankara|Estambul|Esmirna|Antalya
+¿Cuál es el desierto cálido más grande del mundo?|El Sahara|El Gobi|El Kalahari|El de Atacama
+¿Cuál es la provincia argentina más chica, sin contar la Ciudad de Buenos Aires?|Tucumán|Misiones|Jujuy|Tierra del Fuego
+¿Qué país sudamericano tiene costa en el Pacífico y en el Caribe?|Colombia|Venezuela|Ecuador|Perú
+¿En qué país está Machu Picchu?|Perú|Bolivia|Ecuador|Chile
+¿Qué gran lago navegable está a unos 3.800 metros de altura?|Titicaca|Nahuel Huapi|Victoria|Baikal
+¿Cuál es la capital de Nueva Zelanda?|Wellington|Auckland|Christchurch|Dunedin
+¿Qué lago es el más profundo del mundo?|Baikal|Tanganica|Superior|San Martín
+¿Cuál de estos países no tiene salida al mar?|Paraguay|Uruguay|Ecuador|Guyana
+¿En qué ciudad está la Sagrada Familia?|Barcelona|Madrid|Sevilla|Valencia`],
+[`¿Quién creó la bandera argentina?|Manuel Belgrano|José de San Martín|Domingo Sarmiento|Mariano Moreno
+¿En qué año llegó Colón a América?|1492|1592|1810|1392
+¿Qué se festeja en la Argentina el 9 de julio?|La Independencia|La Revolución de Mayo|El Día de la Bandera|El Día del Maestro
+¿Quién cruzó los Andes con su ejército para liberar Chile?|José de San Martín|Cornelio Saavedra|Simón Bolívar|Juan Manuel de Rosas
+¿Qué pueblo construyó Machu Picchu?|Los incas|Los mayas|Los aztecas|Los romanos
+¿Quién fue la primera persona en pisar la Luna?|Neil Armstrong|Yuri Gagarin|Buzz Aldrin|Michael Collins
+¿Cómo se llamaban los reyes del antiguo Egipto?|Faraones|Emperadores|Zares|Sultanes
+¿Dónde peleaban los gladiadores en Roma?|En el Coliseo|En el Panteón|En el Vaticano|En el Partenón
+¿Cómo se llamaban las tres naves de Colón?|La Niña, la Pinta y la Santa María|La Niña, la Pinta y la Victoria|La Santa Fe, la Pinta y la Trinidad|La Perla, la Niña y la Santa Cruz
+¿Qué ocurrió el 25 de mayo de 1810 en Buenos Aires?|Se formó la Primera Junta|Se declaró la Independencia|Se creó la bandera|Se fundó la ciudad
+¿En qué ciudad se declaró la Independencia argentina?|San Miguel de Tucumán|Buenos Aires|Córdoba|Rosario
+¿Qué barco se hundió en 1912 al chocar con un iceberg?|El Titanic|El Lusitania|El Bismarck|La Victoria
+¿Qué prócer recordamos el Día del Maestro?|Domingo Faustino Sarmiento|Manuel Belgrano|Bartolomé Mitre|Juan Bautista Alberdi
+¿Qué pueblo navegaba en barcos llamados drakkar?|Los vikingos|Los griegos|Los egipcios|Los persas
+¿Para qué usaban los caballeros medievales la armadura?|Para protegerse en combate|Para nadar|Para abrigarse|Para cosechar`,
+`¿En qué año cayó el Muro de Berlín?|1989|1991|1979|1985
+¿En qué año empezó la Revolución Francesa?|1789|1776|1815|1804
+¿Quién fue el primer emperador romano?|Augusto|Julio César|Nerón|Trajano
+¿En qué año terminó la Segunda Guerra Mundial?|1945|1939|1943|1950
+¿Quién presidió la Primera Junta?|Cornelio Saavedra|Mariano Moreno|Juan José Paso|Manuel Belgrano
+¿Qué civilización tenía su capital en Tenochtitlan?|La azteca|La maya|La inca|La olmeca
+¿Quién fundó Buenos Aires por segunda vez, en 1580?|Juan de Garay|Pedro de Mendoza|Juan Díaz de Solís|Hernando Arias
+¿Quién fue la primera mujer en viajar al espacio?|Valentina Tereshkova|Sally Ride|Laika|Svetlana Savítskaya
+¿Qué ley estableció el voto secreto y obligatorio en la Argentina en 1912?|Ley Sáenz Peña|Ley Avellaneda|Ley 1420|Ley Láinez
+¿Qué emperador fue derrotado en Waterloo?|Napoleón|Carlos V|Francisco José|Guillermo II
+¿Quién completó la primera vuelta al mundo tras la muerte de Magallanes?|Juan Sebastián Elcano|Américo Vespucio|Vasco da Gama|Francis Drake
+¿En qué año fue el desembarco de Normandía?|1944|1942|1940|1945
+¿Qué ciudad quedó sepultada por el Vesubio en el año 79?|Pompeya|Cartago|Troya|Siracusa
+¿Quién inventó la imprenta de tipos móviles en Europa?|Johannes Gutenberg|Leonardo da Vinci|Galileo Galilei|Martín Lutero
+¿En qué año se firmó la Carta Magna inglesa?|1215|1066|1492|1348`],
+[`¿Cuál es el planeta más grande del sistema solar?|Júpiter|Saturno|La Tierra|Neptuno
+¿Qué planeta es conocido como el planeta rojo?|Marte|Venus|Mercurio|Urano
+¿A qué temperatura hierve el agua al nivel del mar?|100 °C|50 °C|80 °C|200 °C
+¿Qué órgano bombea la sangre?|El corazón|El hígado|El pulmón|El riñón
+¿Cuántos planetas tiene el sistema solar?|Ocho|Siete|Diez|Doce
+¿Qué gas necesitamos respirar para vivir?|Oxígeno|Helio|Hidrógeno|Metano
+¿Qué estrella está más cerca de la Tierra?|El Sol|Sirio|La Estrella Polar|Betelgeuse
+¿Cuántos sentidos tradicionales tiene el ser humano?|Cinco|Tres|Cuatro|Ocho
+¿Cómo se llama el agua en estado sólido?|Hielo|Vapor|Rocío|Niebla
+¿Qué fuerza hace que las cosas caigan al piso?|La gravedad|El magnetismo|La electricidad|La fricción
+¿Cuánto tarda la Tierra en dar una vuelta alrededor del Sol?|Un año|Un día|Un mes|Una semana
+¿Qué parte de la planta absorbe el agua del suelo?|La raíz|La flor|El fruto|La hoja
+¿Cuál es el resultado de 7 × 8?|56|54|63|48
+¿Qué instrumento se usa para observar las estrellas?|El telescopio|El microscopio|El termómetro|El periscopio
+¿Cuántos lados tiene un hexágono?|Seis|Cinco|Siete|Ocho`,
+`¿Cuál es el símbolo químico del oro?|Au|Ag|Or|Go
+¿Cuántos huesos tiene normalmente un adulto?|206|186|256|312
+¿Qué gas es el más abundante en la atmósfera?|Nitrógeno|Oxígeno|Dióxido de carbono|Argón
+¿Quién formuló la teoría de la relatividad?|Albert Einstein|Isaac Newton|Niels Bohr|Max Planck
+¿Quién ganó el Nobel de Física y también el de Química?|Marie Curie|Albert Einstein|Linus Pauling|Ernest Rutherford
+¿Cuál es el órgano más extenso del cuerpo humano?|La piel|El hígado|El intestino|El cerebro
+¿Qué partícula tiene carga negativa?|El electrón|El protón|El neutrón|El fotón
+¿Qué descubrió Alexander Fleming?|La penicilina|La insulina|La vacuna antirrábica|Los rayos X
+¿Cuál es el planeta más caliente del sistema solar?|Venus|Mercurio|Marte|Júpiter
+¿Cuánto tarda aproximadamente la luz del Sol en llegar a la Tierra?|8 minutos|8 segundos|1 hora|1 día
+¿Qué argentino ganó el Nobel de Química en 1970?|Luis Federico Leloir|Bernardo Houssay|César Milstein|René Favaloro
+¿Cuál es el metal líquido a temperatura ambiente?|Mercurio|Plomo|Estaño|Cinc
+¿Cuál es el único número primo par?|2|4|1|0
+¿Qué orgánulo produce la mayor parte de la energía de la célula?|La mitocondria|El ribosoma|El núcleo|El lisosoma
+¿Qué escala mide la dureza de los minerales?|Mohs|Richter|Beaufort|Kelvin`],
+[`¿Cuántos jugadores tiene un equipo de fútbol en la cancha?|Once|Diez|Nueve|Quince
+¿Cuántos jugadores por equipo hay en el rugby tradicional?|Quince|Trece|Once|Siete
+¿Cómo se llama la selección argentina de rugby?|Los Pumas|Los Leones|Los Cóndores|Los Toros
+¿Cómo se llama la selección argentina femenina de hockey?|Las Leonas|Las Pumas|Las Panteras|Las Águilas
+¿Cada cuántos años se juega el Mundial de fútbol?|Cuatro|Dos|Tres|Cinco
+¿Cuántos anillos tiene la bandera olímpica?|Cinco|Cuatro|Seis|Siete
+¿En qué deporte se usa una raqueta y una pelota amarilla?|Tenis|Golf|Hockey|Bádminton
+¿Qué país ganó el Mundial de fútbol de Qatar 2022?|Argentina|Francia|Croacia|Brasil
+¿Cuántos puntos vale un try en rugby?|Cinco|Tres|Siete|Dos
+¿En qué deporte se hacen canastas?|Básquet|Vóley|Handball|Waterpolo
+¿Qué tarjeta significa expulsión en el fútbol?|La roja|La amarilla|La verde|La azul
+¿Cuántos jugadores por equipo hay en la cancha en básquet?|Cinco|Seis|Siete|Once
+¿Qué selección de rugby baila el haka antes de los partidos?|Nueva Zelanda|Inglaterra|Francia|Sudáfrica
+¿Con qué se le pega a la pelota en el vóley?|Con las manos y brazos|Con un palo|Con una raqueta|Con un bate
+¿En qué juego se dice "jaque mate"?|Ajedrez|Damas|Dominó|Truco`,
+`¿En qué año ganó la Argentina su primer Mundial de fútbol?|1978|1986|1930|1974
+¿Dónde se jugó el primer Mundial de fútbol, en 1930?|Uruguay|Italia|Brasil|Francia
+¿En qué país nacieron los Juegos Olímpicos antiguos?|Grecia|Italia|Egipto|Turquía
+¿Contra quién jugó Argentina la final del Mundial 1986?|Alemania Federal|Inglaterra|Brasil|Holanda
+¿Qué puesto alcanzaron Los Pumas en el Mundial de Rugby 2007?|Tercero|Segundo|Cuarto|Quinto
+¿Qué país ganó el primer Mundial de Rugby, en 1987?|Nueva Zelanda|Australia|Sudáfrica|Francia
+¿En qué superficie se juega Roland Garros?|Polvo de ladrillo|Césped|Cemento|Carpeta
+¿Cuántos campeonatos mundiales de Fórmula 1 ganó Juan Manuel Fangio?|Cinco|Tres|Cuatro|Siete
+¿Cuántos kilómetros tiene aproximadamente una maratón?|42|21|35|50
+¿Cuántas medallas de oro olímpicas ganó Michael Phelps?|23|18|14|28
+¿En qué Juegos Olímpicos ganó el oro el básquet masculino argentino?|Atenas 2004|Sídney 2000|Pekín 2008|Londres 2012
+¿Quién es el atleta con el récord de 9,58 segundos en 100 metros, de 2009?|Usain Bolt|Carl Lewis|Yohan Blake|Tyson Gay
+¿Qué tenista argentino ganó el US Open en 2009?|Juan Martín del Potro|David Nalbandian|Gastón Gaudio|Guillermo Coria
+¿Cuál es el deporte nacional argentino por ley?|El pato|El fútbol|El polo|La pelota paleta
+¿A qué equipo le ganó River la final de la Libertadores 2018?|Boca Juniors|Gremio|Flamengo|Lanús`],
+[`¿Cuántas cuerdas tiene una guitarra clásica?|Seis|Cuatro|Cinco|Ocho
+¿Quién creó a Mafalda?|Quino|Fontanarrosa|Caloi|Liniers
+¿Qué colores mezclados dan verde?|Azul y amarillo|Rojo y azul|Rojo y amarillo|Blanco y rojo
+¿Quién pintó La Gioconda?|Leonardo da Vinci|Pablo Picasso|Vincent van Gogh|Miguel Ángel
+¿Cómo se llama la escuela de magia a la que va Harry Potter?|Hogwarts|Narnia|Mordor|Camelot
+¿Qué instrumento tiene teclas blancas y negras?|El piano|El violín|La trompeta|El bombo
+¿A qué personaje le crece la nariz cuando miente?|Pinocho|Peter Pan|Aladino|Gulliver
+¿Qué zapato pierde Cenicienta en el cuento más conocido?|Uno de cristal|Uno de oro|Una bota roja|Una sandalia
+¿Qué baile es típico de Buenos Aires?|El tango|El flamenco|La samba|El vals
+¿Qué tipo de animal es Simba en El rey león?|Un león|Un tigre|Un guepardo|Un oso
+¿Cuántas notas musicales básicas hay de do a si?|Siete|Cinco|Seis|Nueve
+¿Quién escribió Manuelita la tortuga?|María Elena Walsh|Gabriela Mistral|Alfonsina Storni|Elsa Bornemann
+¿Cómo se llama el vaquero de Toy Story?|Woody|Buzz|Andy|Rex
+¿De qué país viene el origami, el arte de plegar papel?|Japón|México|Italia|Egipto
+¿Qué instrumento se toca con un arco?|El violín|La flauta|El charango|El tambor`,
+`¿Quién escribió Cien años de soledad?|Gabriel García Márquez|Julio Cortázar|Mario Vargas Llosa|Isabel Allende
+¿Quién escribió el Martín Fierro?|José Hernández|Ricardo Güiraldes|Leopoldo Lugones|Esteban Echeverría
+¿Quién pintó La noche estrellada?|Vincent van Gogh|Claude Monet|Paul Cézanne|Paul Gauguin
+¿En qué museo está La Gioconda?|El Louvre|El Prado|Los Uffizi|El Orsay
+¿Quién escribió Rayuela?|Julio Cortázar|Jorge Luis Borges|Ernesto Sabato|Adolfo Bioy Casares
+¿Qué película argentina ganó el Óscar en 2010?|El secreto de sus ojos|La historia oficial|Relatos salvajes|Nueve reinas
+¿Quién pintó el Guernica?|Pablo Picasso|Salvador Dalí|Joan Miró|Francisco de Goya
+¿Quién compuso Las cuatro estaciones?|Antonio Vivaldi|Johann Sebastian Bach|Wolfgang A. Mozart|Frédéric Chopin
+¿Quién compuso la música de Adiós Nonino?|Astor Piazzolla|Aníbal Troilo|Carlos Gardel|Osvaldo Pugliese
+¿Quién dirigió Tiburón, E.T. y Jurassic Park?|Steven Spielberg|George Lucas|James Cameron|Ridley Scott
+¿De qué banda era cantante Freddie Mercury?|Queen|The Rolling Stones|Led Zeppelin|Pink Floyd
+¿Quién escribió Hamlet?|William Shakespeare|Charles Dickens|Oscar Wilde|Miguel de Cervantes
+¿Qué banda formó Gustavo Cerati con Zeta Bosio y Charly Alberti?|Soda Stereo|Sumo|Virus|Serú Girán
+¿Quién esculpió el David que está en Florencia, de más de 5 metros?|Miguel Ángel|Donatello|Bernini|Rodin
+¿Qué cuento de Borges trata sobre un punto que contiene todo el universo?|El Aleph|El sur|Emma Zunz|Funes el memorioso`]];
+const MAS=[[`¿Cómo se llama la cría de la oveja?|Cordero|Ternero|Potrillo|Pichón
+¿Qué animal es conocido como el rey de la selva?|El león|El gorila|El elefante|El oso
+¿Dónde pasa la mayor parte del día el koala?|En los árboles|En cuevas|En el agua|Bajo la tierra
+¿Qué usa el elefante para agarrar cosas?|La trompa|La cola|Las orejas|Los colmillos solamente
+¿Qué animal guarda grasa en la joroba?|El camello|El búfalo|La llama|El ciervo
+¿Qué lleva el caracol sobre el cuerpo?|Un caparazón|Plumas|Escamas|Espinas
+¿Qué animal ladra?|El perro|El gato|El zorrino|El conejo
+¿Con qué respiran los peces?|Con branquias|Con pulmones|Con aletas|Con escamas
+¿Qué bicho enciende una luz en las noches de verano?|La luciérnaga|El mosquito|La cucaracha|La langosta
+¿Qué ave repite palabras que escucha?|El loro|El pato|La paloma|El búho`,
+`¿Cómo se llama un grupo de lobos?|Manada|Cardumen|Enjambre|Bandada
+¿Cuál es el ave más grande que existe hoy?|El avestruz|El cóndor andino|El emú|El albatros
+¿Qué animal es el pariente salvaje de la llama?|El guanaco|El huemul|El pudú|El yak
+¿Cuántas alas tiene una abeja?|Cuatro|Dos|Seis|Ocho
+¿Cuál es el reptil más grande que vive hoy?|El cocodrilo de mar|El dragón de Komodo|La anaconda verde|La tortuga laúd
+¿De qué se alimenta un animal hematófago?|Sangre|Carroña|Madera|Néctar
+¿De qué país es originario el lémur?|Madagascar|India|Australia|Indonesia
+¿A qué clase de animales pertenece el escorpión?|Arácnidos|Insectos|Crustáceos|Miriápodos
+¿Qué animal es el resultado de cruzar un burro con una yegua?|La mula|La cebra|El poni|El onagro
+¿Qué ave pone sus huevos en nidos ajenos en la Argentina?|El tordo renegrido|El benteveo|La calandria|El chingolo`],
+[`¿En qué continente está la Argentina?|América|Europa|África|Asia
+¿Cuál es la capital de España?|Madrid|Barcelona|Sevilla|Lisboa
+¿Cuál es la capital de Chile?|Santiago|Valparaíso|Concepción|Lima
+¿En qué ciudad está la Estatua de la Libertad?|Nueva York|Washington|Miami|Boston
+¿Qué país tiene una hoja de arce en su bandera?|Canadá|Estados Unidos|Suiza|Irlanda
+¿Cuál es la capital de Japón?|Tokio|Kioto|Osaka|Pekín
+¿En qué ciudad está el Obelisco de la avenida 9 de Julio?|Buenos Aires|Rosario|Mendoza|Salta
+¿Qué ciudad es conocida como la más austral de la Argentina?|Ushuaia|Bariloche|Río Gallegos|Comodoro Rivadavia
+¿En qué país viven tradicionalmente los osos panda?|China|Tailandia|Corea del Sur|Nepal
+¿En qué continente vive más gente?|Asia|África|Europa|América`,
+`¿Cuál es la capital de Marruecos?|Rabat|Casablanca|Marrakech|Fez
+¿Qué mar separa Italia de los Balcanes?|El Adriático|El Egeo|El Báltico|El mar Negro
+¿Cuál es la capital de Suiza?|Berna|Zúrich|Ginebra|Basilea
+¿Cuál es la montaña más alta de África?|El Kilimanjaro|El monte Kenia|El Atlas|El Meru
+¿Cuál es la capital de Vietnam?|Hanói|Ciudad Ho Chi Minh|Bangkok|Nom Pen
+¿Qué canal une el Mediterráneo con el mar Rojo?|El de Suez|El de Panamá|El de Corinto|El de Kiel
+¿Cuál es la capital de Islandia?|Reikiavik|Oslo|Helsinki|Tallin
+¿En qué provincia argentina está la Quebrada de Humahuaca?|Jujuy|Salta|Catamarca|La Rioja
+¿Cuál es la isla más grande del mundo?|Groenlandia|Nueva Guinea|Borneo|Islandia
+¿En qué país está Petra, la ciudad tallada en la roca?|Jordania|Siria|Irán|Omán`],
+[`¿Qué animales gigantes se extinguieron hace unos 66 millones de años?|Los dinosaurios|Los mamuts|Los dodos|Los leones de las cavernas
+¿Con qué se escribía antes de que existieran las biromes?|Con pluma y tinta|Con teclado|Con aerosol|Con marcador
+¿En qué construcción vivían y se defendían los reyes medievales?|En castillos|En iglúes|En pirámides|En rascacielos
+¿Qué descubrieron los humanos prehistóricos para calentarse y cocinar?|El fuego|La electricidad|El carbón|El gas
+¿Qué gran muralla se construyó para defenderse de invasiones del norte?|La Muralla China|El Muro de Berlín|La Muralla de Ávila|La Gran Barrera
+¿Qué envolvían los egipcios con vendas?|Momias|Estatuas|Barcos|Espadas
+¿Cómo se llamaban los guerreros japoneses con espada?|Samuráis|Mosqueteros|Cruzados|Espartanos
+¿Quién fue la heroína de Francia que oía voces y luchó con armadura?|Juana de Arco|María Antonieta|Cleopatra|Isabel la Católica
+¿Qué animal de madera usaron los griegos para entrar en Troya?|Un caballo|Un toro|Un elefante|Un león
+¿Qué hermanos lograron el primer vuelo a motor controlado, en 1903?|Los Wright|Los Grimm|Los Lumière|Los Montgolfier`,
+`¿En qué año llegó el ser humano a la Luna?|1969|1961|1972|1957
+¿Qué país lanzó el Sputnik, el primer satélite artificial?|La Unión Soviética|Estados Unidos|Alemania|Japón
+¿En qué ciudad fue asesinado el archiduque Francisco Fernando en 1914?|Sarajevo|Viena|Belgrado|Budapest
+¿Qué combate ganó San Martín en febrero de 1813?|San Lorenzo|Maipú|Chacabuco|Tucumán
+¿Qué reina egipcia tuvo relación con Julio César y Marco Antonio?|Cleopatra|Nefertiti|Hatshepsut|Nefertari
+¿Qué enfermedad arrasó Europa entre 1347 y 1351?|La peste negra|La viruela|El cólera|La fiebre amarilla
+¿En qué país empezó la Revolución Industrial?|Gran Bretaña|Francia|Estados Unidos|Bélgica
+¿Qué ciudad se llamó antes Constantinopla?|Estambul|Atenas|Alejandría|Damasco
+¿Quién fue el primer presidente de Estados Unidos?|George Washington|Abraham Lincoln|Thomas Jefferson|John Adams
+¿En qué año votaron por primera vez las mujeres en una elección presidencial argentina?|1951|1916|1947|1983`],
+[`¿Qué planeta tiene los anillos más visibles?|Saturno|Marte|Venus|Mercurio
+¿Cómo se llama el satélite natural de la Tierra?|La Luna|Titán|Europa|Fobos
+¿Qué órgano usamos para pensar?|El cerebro|El estómago|El hígado|El bazo
+¿Qué proceso usan las plantas para fabricar su alimento con luz?|Fotosíntesis|Digestión|Evaporación|Fermentación
+¿Cuántos minutos tiene una hora?|Sesenta|Cien|Cincuenta|Noventa
+¿Qué atrae un imán?|Hierro|Madera|Plástico|Vidrio
+¿Cuántos colores suele decirse que tiene el arcoíris?|Siete|Cuatro|Diez|Doce
+¿Qué instrumento mide la temperatura?|El termómetro|El barómetro|La balanza|La brújula
+¿Cuántos grados tiene un ángulo recto?|90|45|180|60
+¿Dónde está el hueso llamado fémur?|En la pierna|En el brazo|En la cabeza|En la mano`,
+`¿Cuál es el elemento químico más abundante del universo?|Hidrógeno|Oxígeno|Carbono|Hierro
+¿Qué forma tiene la molécula de ADN?|Doble hélice|Esfera|Cubo|Anillo simple
+¿Qué instrumento mide la presión atmosférica?|El barómetro|El anemómetro|El higrómetro|El sismógrafo
+¿Cuál es la fórmula química de la sal de mesa?|NaCl|KCl|CO2|H2O2
+¿Quién propuso la evolución por selección natural en El origen de las especies?|Charles Darwin|Gregor Mendel|Louis Pasteur|Carlos Linneo
+¿Qué unidad mide la resistencia eléctrica?|El ohm|El volt|El ampere|El watt
+¿Qué produce la insulina en el cuerpo humano?|El páncreas|El hígado|La tiroides|El riñón
+¿Cuál es el hueso más chico del cuerpo humano?|El estribo|La rótula|El meñique|El yunque
+¿Cuánto suman los ángulos interiores de un triángulo plano?|180 grados|90 grados|270 grados|360 grados
+¿Qué científico formuló las leyes del movimiento y la gravitación universal?|Isaac Newton|Galileo Galilei|Johannes Kepler|Nicolás Copérnico`],
+[`¿Con qué parte del cuerpo puede agarrar la pelota el arquero dentro del área?|Con las manos|Solo con los pies|Solo con la cabeza|Solo con el pecho
+¿Qué se usa para jugar al hockey?|Un palo|Una raqueta|Un bate|Un aro
+¿Qué deporte se practica con tabla sobre las olas?|El surf|El esquí|El remo|El buceo
+¿Qué forma tiene la pelota de rugby?|Ovalada|Redonda|Cuadrada|Plana
+¿Qué medalla recibe el que sale segundo?|Plata|Bronce|Oro|Cobre
+¿Qué color de cinturón usan los principiantes en judo?|Blanco|Negro|Marrón|Azul
+¿En qué deporte se tiran pinos con una bola pesada?|Bowling|Golf|Bochas|Croquet
+¿Qué estilo de natación se nada boca arriba?|Espalda|Mariposa|Pecho|Crol
+¿Cómo se llama el estadio de Boca Juniors?|La Bombonera|El Monumental|El Cilindro|El Gasómetro
+¿Dónde se corren las carreras de Fórmula 1?|En circuitos|En piletas|En pistas de hielo|En canchas`,
+`¿Cuántos hoyos tiene un recorrido completo de golf?|Dieciocho|Nueve|Doce|Veinticuatro
+¿Cuántos jugadores por equipo hay en la cancha en vóley?|Seis|Cinco|Siete|Ocho
+¿Qué país ganó el Mundial de Rugby 1995, en casa?|Sudáfrica|Nueva Zelanda|Inglaterra|Australia
+¿Contra qué país hizo Maradona el Gol del Siglo en 1986?|Inglaterra|Bélgica|Italia|Uruguay
+¿En qué ciudad se hicieron los primeros Juegos Olímpicos modernos, en 1896?|Atenas|París|Londres|Estocolmo
+¿Qué país ganó el Mundial de fútbol 2010?|España|Holanda|Alemania|Italia
+¿Qué gimnasta logró el primer 10 perfecto olímpico, en 1976?|Nadia Comaneci|Simone Biles|Olga Korbut|Larisa Latynina
+¿Qué boxeador argentino fue apodado Escopeta?|Carlos Monzón|Nicolino Locche|Ringo Bonavena|Pascual Pérez
+¿Cuántos puntos vale una conversión en rugby?|Dos|Tres|Uno|Cinco
+¿En qué Grand Slam se juega sobre césped?|Wimbledon|Abierto de Australia|US Open|Copa Masters`],
+[`¿Qué personaje de cuento tiene una capa roja y visita a su abuela?|Caperucita|Blancanieves|Rapunzel|Gretel
+¿Cuántos enanitos acompañan a Blancanieves?|Siete|Cinco|Seis|Nueve
+¿Qué instrumento se golpea con palillos?|La batería|El arpa|El clarinete|El violonchelo
+¿Qué tipo de pez es Nemo en la película?|Pez payaso|Pez globo|Tiburón|Pez espada
+¿Cuáles son los tres colores primarios que se enseñan en pintura?|Rojo, azul y amarillo|Verde, negro y blanco|Rosa, gris y marrón|Naranja, violeta y verde
+¿Quién vive en una lámpara y concede deseos?|El genio|El duende|El ogro|El dragón
+¿Cómo se llama el muñeco de nieve de Frozen?|Olaf|Sven|Kristoff|Hans
+¿Qué animal es Dumbo?|Un elefante|Un ratón|Un perro|Un ciervo
+¿Quién no quería crecer y vivía en Nunca Jamás?|Peter Pan|Pinocho|Robin Hood|El Principito
+¿Qué mascota tiene Mafalda?|Una tortuga|Un gato|Un canario|Un hámster`,
+`¿Quién escribió Don Quijote de la Mancha?|Miguel de Cervantes|Lope de Vega|Francisco de Quevedo|Federico García Lorca
+¿Quién pintó el techo de la Capilla Sixtina?|Miguel Ángel|Rafael|Botticelli|Caravaggio
+¿Quién pintó La persistencia de la memoria, con relojes blandos?|Salvador Dalí|René Magritte|Joan Miró|Frida Kahlo
+¿Qué compositor siguió creando música ya sordo, como la Novena Sinfonía?|Ludwig van Beethoven|Franz Schubert|Johannes Brahms|Joseph Haydn
+¿Quién escribió El Principito?|Antoine de Saint-Exupéry|Julio Verne|Victor Hugo|Albert Camus
+¿Quién escribió Veinte mil leguas de viaje submarino?|Julio Verne|H. G. Wells|Emilio Salgari|Jack London
+¿De qué ciudad eran Los Beatles?|Liverpool|Londres|Mánchester|Birmingham
+¿Qué pintor argentino retrató los barcos y el puerto de La Boca?|Benito Quinquela Martín|Antonio Berni|Xul Solar|Emilio Pettoruti
+¿Quién creó al detective Sherlock Holmes?|Arthur Conan Doyle|Agatha Christie|Edgar Allan Poe|Raymond Chandler
+¿Quién escribió Orgullo y prejuicio?|Jane Austen|Emily Brontë|Mary Shelley|Virginia Woolf`]];
+// Nivel expertos (l:3).
+const EXP=[`¿Con qué órganos detectan los tiburones los campos eléctricos?|Las ampollas de Lorenzini|La línea lateral|El órgano de Jacobson|La vejiga natatoria
+¿Qué proteína transporta el oxígeno en la sangre del pulpo?|Hemocianina|Hemoglobina|Mioglobina|Clorofila
+¿Cuál es el nombre científico del yaguareté?|Panthera onca|Panthera pardus|Puma concolor|Panthera tigris
+¿A qué orden pertenecen los murciélagos?|Quirópteros|Roedores|Lagomorfos|Xenartros
+¿Cuál es el cánido más grande de Sudamérica?|El aguará guazú|El zorro colorado|El zorro gris|El perro vinagre
+¿Cuál es el invertebrado más pesado que se conoce?|El calamar colosal|El calamar gigante|El pulpo gigante del Pacífico|La almeja gigante
+¿Qué estudia la herpetología?|Anfibios y reptiles|Hongos y líquenes|Gusanos parásitos|Peces de agua dulce
+¿Cuál es el pariente vivo más cercano del okapi?|La jirafa|La cebra|El antílope|El caballo
+¿Con qué apodo se conoce a los tardígrados?|Osos de agua|Pulgas de mar|Caballitos del diablo|Leones de hormigas
+¿Qué pez, que se creía extinto, fue redescubierto en Sudáfrica en 1938?|El celacanto|El esturión|El pez pulmonado|La lamprea
+¿Qué reptil de Nueva Zelanda es el único sobreviviente de su orden?|El tuátara|El varano|El gecko leopardo|El basilisco
+¿Cómo se llama la cámara más grande del estómago de una vaca?|Rumen|Omaso|Abomaso|Retículo
+¿Qué medusa puede volver a su etapa juvenil y es llamada inmortal?|Turritopsis dohrnii|Aurelia aurita|Chironex fleckeri|Cyanea capillata
+¿Qué mamífero terrestre tiene la gestación más larga?|El elefante|La jirafa|El rinoceronte|El camello
+¿A qué orden pertenecen los escarabajos?|Coleópteros|Lepidópteros|Himenópteros|Dípteros
+¿Qué sustancia es el componente típico del exoesqueleto de los insectos?|Quitina|Celulosa|Colágeno|Elastina
+¿Qué ave viva tiene la mayor envergadura de alas?|El albatros viajero|El cóndor andino|El pelícano común|El marabú africano
+¿Qué mamífero tiene el cuerpo cubierto de escamas de queratina?|El pangolín|El armadillo|El equidna|El cerdo hormiguero
+¿Qué felino de gran altura es uno de los más amenazados de América?|El gato andino|El gato montés|El yaguarundí|El margay
+¿Qué marsupial vive naturalmente en Estados Unidos y Canadá?|La zarigüeya de Virginia|El ualabí|El quol|El bandicut`,
+`¿Cuál es la capital de Kazajistán?|Astaná|Almaty|Biskek|Taskent
+¿Cuál es la capital de Burkina Faso?|Uagadugú|Bamako|Niamey|Acra
+¿Qué país abarca más husos horarios, contando sus territorios de ultramar?|Francia|Rusia|Estados Unidos|Reino Unido
+¿Qué dos países de Sudamérica no limitan con Brasil?|Chile y Ecuador|Chile y Perú|Ecuador y Colombia|Uruguay y Chile
+¿Qué país está totalmente rodeado por Sudáfrica?|Lesoto|Esuatini|Botsuana|Malaui
+¿Cuál es la capital de Myanmar?|Naipyidó|Rangún|Mandalay|Vientián
+Además de Uzbekistán, ¿qué país limita solo con países sin salida al mar?|Liechtenstein|Suiza|Luxemburgo|Andorra
+¿Cómo se llama el punto más profundo conocido del océano?|Abismo Challenger|Fosa de Tonga|Fosa de Puerto Rico|Abismo de Molloy
+¿Cuál es el volcán más alto del mundo sobre el nivel del mar?|Ojos del Salado|Llullaillaco|Cotopaxi|Mauna Loa
+¿Cuál es la capital de Mongolia?|Ulán Bator|Dusambé|Pionyang|Asjabad
+¿Cómo se llama el punto más bajo de América, a unos 105 metros bajo el nivel del mar?|Laguna del Carbón|Valle de la Muerte|Laguna Mar Chiquita|Salinas Grandes
+¿Qué río atraviesa Bagdad?|El Tigris|El Éufrates|El Jordán|El Indo
+¿Cuál es la capital de Eritrea?|Asmara|Yibuti|Mogadiscio|Jartum
+¿A qué país pertenece el archipiélago de Svalbard?|Noruega|Dinamarca|Rusia|Islandia
+¿Cuál es el río más largo de Europa?|El Volga|El Danubio|El Dniéper|El Rin
+¿Cuál es la capital de Bután?|Timbu|Katmandú|Daca|Malé
+¿Qué país africano tiene el español como idioma oficial?|Guinea Ecuatorial|Angola|Cabo Verde|Gabón
+¿Qué mar no tiene costas porque lo delimitan corrientes marinas?|El de los Sargazos|El del Coral|El de Tasmania|El de Láptev
+¿Cuál es la capital de Palaos?|Ngerulmud|Koror|Suva|Majuro
+¿Qué isla se reparten Indonesia, Malasia y Brunéi?|Borneo|Sumatra|Timor|Nueva Guinea`,
+`¿Qué acuerdo puso fin a la Guerra de los Treinta Años, en 1648?|La Paz de Westfalia|El Tratado de Utrecht|El Tratado de Tordesillas|La Paz de Augsburgo
+¿Quién suele considerarse el último emperador romano de Occidente?|Rómulo Augústulo|Teodosio|Honorio|Diocleciano
+¿En qué año cayó Constantinopla en manos otomanas?|1453|1204|1517|1389
+¿Quién fue el último zar de Rusia?|Nicolás II|Alejandro III|Pedro III|Pablo I
+¿Qué batalla de 1859 inspiró la creación de la Cruz Roja?|Solferino|Sedán|Austerlitz|Jena
+¿En qué batalla de 1852 fue derrotado Juan Manuel de Rosas?|Caseros|Pavón|Cepeda|Vuelta de Obligado
+¿Quién fue el primer presidente elegido bajo la Constitución argentina de 1853?|Justo José de Urquiza|Bernardino Rivadavia|Bartolomé Mitre|Santiago Derqui
+¿Qué rey de Babilonia mandó grabar un célebre código de leyes?|Hammurabi|Nabucodonosor II|Ciro el Grande|Asurbanipal
+¿En qué año se firmó el Tratado de Tordesillas?|1494|1492|1500|1513
+¿Qué general cartaginés cruzó los Alpes con elefantes?|Aníbal|Amílcar|Asdrúbal|Escipión
+¿Quién descifró los jeroglíficos gracias a la piedra de Rosetta?|Jean-François Champollion|Howard Carter|Heinrich Schliemann|Arthur Evans
+¿Para qué emperador chino se hizo el ejército de terracota?|Qin Shi Huang|Kublai Kan|Wu de Han|Puyi
+¿Quién gobernaba Paraguay durante la Guerra de la Triple Alianza?|Francisco Solano López|José Gaspar Rodríguez de Francia|José Félix Estigarribia|Carlos Antonio López
+¿En qué barco viajó Darwin alrededor del mundo?|HMS Beagle|HMS Endeavour|HMS Bounty|HMS Victory
+¿En qué año fue la primera invasión inglesa a Buenos Aires?|1806|1804|1808|1802
+¿Qué virrey dejó Buenos Aires rumbo a Córdoba durante esa primera invasión inglesa?|Rafael de Sobremonte|Santiago de Liniers|Baltasar Hidalgo de Cisneros|Juan José de Vértiz
+¿Quién lideraba la Unión Soviética en la crisis de los misiles de 1962?|Nikita Jrushchov|Iósif Stalin|Leonid Brézhnev|Mijaíl Gorbachov
+¿Qué faraón impulsó el culto a Atón?|Akenatón|Ramsés II|Tutmosis III|Keops
+¿A quién se conoce como la reina de los nueve días de Inglaterra, en 1553?|Juana Grey|María Estuardo|Ana Bolena|Catalina Parr
+¿Cuál fue el primer país independiente de América Latina?|Haití|México|Venezuela|Paraguay`,
+`¿Cuál es el número atómico del carbono?|6|12|8|14
+¿Qué elemento tiene el símbolo W?|Wolframio|Vanadio|Circonio|Osmio
+¿Qué partícula se anunció como descubierta en el CERN en 2012?|El bosón de Higgs|El neutrino|El quark top|El positrón
+¿Qué principio limita conocer a la vez la posición y el momento de una partícula?|El de incertidumbre, de Heisenberg|El de exclusión, de Pauli|El de Arquímedes|El de Le Châtelier
+¿Cuál es la luna más grande del sistema solar?|Ganimedes|Titán|Calisto|Ío
+¿De qué científica era el laboratorio que obtuvo la Foto 51, clave para entender el ADN?|Rosalind Franklin|Barbara McClintock|Lise Meitner|Dorothy Hodgkin
+¿Qué elemento lleva su nombre por el país natal de Marie Curie?|Polonio|Francio|Curio|Radio
+¿Cuál es la unidad de capacidad eléctrica en el Sistema Internacional?|El faradio|El henrio|El tesla|El siemens
+¿Qué límite marca la masa máxima de una enana blanca estable?|El de Chandrasekhar|El de Roche|El de Hayflick|El de Betz
+¿Qué argentino recibió el Nobel de Medicina en 1984?|César Milstein|Bernardo Houssay|Luis Federico Leloir|Salvador Mazza
+¿Qué enzima sintetiza las nuevas cadenas al copiarse el ADN?|ADN polimerasa|Helicasa|Amilasa|Lipasa
+¿Cuánto vale aproximadamente el número de Avogadro?|6,022 × 10²³|6,626 × 10⁻³⁴|1,38 × 10⁻²³|2,998 × 10⁸
+¿Con qué período termina la era Mesozoica?|Cretácico|Jurásico|Triásico|Pérmico
+¿Quién demostró el último teorema de Fermat?|Andrew Wiles|Grigori Perelman|Terence Tao|Paul Erdős
+¿Qué gas noble se detectó en el Sol antes que en la Tierra?|Helio|Neón|Argón|Kriptón
+¿Cuántos cromosomas tiene normalmente una célula humana no sexual?|46|23|48|44
+¿Qué número de par craneal es el nervio vago?|Décimo|Quinto|Séptimo|Duodécimo
+¿Cómo se llama el límite entre la corteza terrestre y el manto?|Discontinuidad de Mohorovičić|Discontinuidad de Gutenberg|Discontinuidad de Lehmann|Cinturón de Van Allen
+¿Quién publicó en 1869 una tabla periódica que predecía elementos desconocidos?|Dmitri Mendeléyev|Antoine Lavoisier|John Dalton|Amedeo Avogadro
+¿Cuánto vale el factorial de cero?|Uno|Cero|Infinito|No está definido`,
+`¿Cuántos goles hizo Just Fontaine en el Mundial de 1958?|13|11|10|15
+¿Quién hizo el gol del triunfo de Uruguay en el Maracanazo de 1950?|Alcides Ghiggia|Juan Alberto Schiaffino|Obdulio Varela|Óscar Míguez
+¿Quién fue el goleador del Mundial 1978?|Mario Kempes|Leopoldo Luque|Daniel Bertoni|Rob Rensenbrink
+¿Cuál es la tacada máxima clásica en snooker, sin faltas del rival?|147|100|155|180
+¿Qué ciudad fue sede principal de los Juegos Olímpicos de verano de 1956?|Melbourne|Roma|Helsinki|Tokio
+¿Quién le ganó a Boris Spassky el título mundial de ajedrez en 1972?|Bobby Fischer|Anatoli Kárpov|Tigrán Petrosián|Mijaíl Tal
+¿Cómo apodaban al ciclista Eddy Merckx?|El Caníbal|El Pirata|El Tejón|El Águila de Toledo
+¿A qué altura está el aro de básquet reglamentario?|3,05 metros|2,95 metros|3,15 metros|3,25 metros
+¿Cuál es la distancia oficial de la maratón?|42,195 km|42,125 km|42,500 km|41,950 km
+¿Con qué escudería ganó Fangio su primer título mundial, en 1951?|Alfa Romeo|Ferrari|Maserati|Mercedes
+¿Quién pateó el drop que le dio a Inglaterra el Mundial de Rugby 2003?|Jonny Wilkinson|Martin Johnson|Will Greenwood|Mike Catt
+¿Cómo se llama el trofeo del Mundial de Rugby masculino?|Copa Webb Ellis|Copa Calcuta|Copa Bledisloe|Copa Heineken
+¿Qué número de camiseta usa el hooker titular en rugby de quince?|2|1|8|9
+¿A quién le ganaron Los Pumas el partido por el tercer puesto en 2007?|Francia|Irlanda|Escocia|Gales
+¿En qué deporte ganó Paula Pareto el oro olímpico en Río 2016?|Judo|Taekwondo|Lucha|Esgrima
+¿Qué argentino ganó la maratón olímpica de Londres 1948?|Delfo Cabrera|Juan Carlos Zabala|Reinaldo Gorno|Osvaldo Suárez
+¿Qué tenista argentino ganó cuatro Grand Slams en singles?|Guillermo Vilas|José Luis Clerc|David Nalbandian|Gastón Gaudio
+¿En qué prueba revolucionó la técnica Dick Fosbury?|Salto en alto|Salto en largo|Salto con garrocha|Salto triple
+¿Cómo terminó la final del Mundial de 1930 entre Uruguay y Argentina?|4 a 2|2 a 1|3 a 1|3 a 2
+¿Cuál es la última prueba del decatlón?|1.500 metros|Lanzamiento de jabalina|110 metros con vallas|400 metros`,
+`¿Quién escribió la novela Ulises?|James Joyce|Samuel Beckett|Marcel Proust|Franz Kafka
+¿Quién compuso la ópera La flauta mágica?|Wolfgang Amadeus Mozart|Gioachino Rossini|Giuseppe Verdi|Richard Wagner
+¿Quién pintó Las meninas?|Diego Velázquez|Bartolomé Murillo|Francisco de Zurbarán|El Greco
+¿Quién pintó El jardín de las delicias?|El Bosco|Pieter Brueghel|Alberto Durero|Jan van Eyck
+¿Quién dirigió El ciudadano (Citizen Kane)?|Orson Welles|Alfred Hitchcock|John Ford|John Huston
+¿Quién escribió Sobre héroes y tumbas?|Ernesto Sabato|Julio Cortázar|Manuel Puig|Roberto Arlt
+¿Quién escribió La invención de Morel?|Adolfo Bioy Casares|Jorge Luis Borges|Silvina Ocampo|Leopoldo Marechal
+¿Quién compuso el Bolero estrenado en 1928?|Maurice Ravel|Claude Debussy|Erik Satie|Georges Bizet
+¿Quién compuso La consagración de la primavera?|Ígor Stravinski|Serguéi Prokófiev|Dmitri Shostakóvich|Serguéi Rajmáninov
+¿Qué arquitecto diseñó el Museo Guggenheim de Bilbao?|Frank Gehry|Norman Foster|Santiago Calatrava|Renzo Piano
+¿Cuál era el verdadero nombre de Mark Twain?|Samuel Clemens|Eric Blair|Charles Dodgson|William Porter
+¿Cómo se llama el protagonista de Crimen y castigo?|Raskólnikov|Karamázov|Myshkin|Vronski
+¿Quién pintó La ronda de noche?|Rembrandt|Johannes Vermeer|Frans Hals|Peter Paul Rubens
+¿Cuál fue la primera película argentina en ganar un Óscar?|La historia oficial|Camila|La tregua|El secreto de sus ojos
+¿Quién compuso la ópera Tosca?|Giacomo Puccini|Vincenzo Bellini|Gaetano Donizetti|Ruggero Leoncavallo
+¿Con qué movimiento se asocia La fuente, el mingitorio de Marcel Duchamp?|Dadaísmo|Cubismo|Futurismo|Fauvismo
+¿Quién escribió Facundo?|Domingo Faustino Sarmiento|Juan Bautista Alberdi|José Mármol|Miguel Cané
+¿Quién dirigió Los siete samuráis?|Akira Kurosawa|Yasujiro Ozu|Kenji Mizoguchi|Hayao Miyazaki
+¿Quién escribió El matadero?|Esteban Echeverría|Hilario Ascasubi|Eduardo Gutiérrez|Estanislao del Campo
+¿En qué disco de Charly García está Demoliendo hoteles?|Piano Bar|Clics modernos|Yendo de la cama al living|Parte de la religión`];
+// Las preguntas nuevas van siempre al final, en un bloque aparte, así las ya jugadas conservan su número.
+const Q=RAW.map((c,k)=>[c,MAS[k],['','','',EXP[k]]].flatMap(z=>z.flatMap((t,l)=>!t?[]:t.split('\n').map(x=>{const[q,...o]=x.split('|');return{l,q,o}}))));
+const T=[6,0,1,2,7,3,4,5,6,1,0,3,7,2,5,4,6,3,0,5,7,4,2,1],N=24,AN=['Carpincho','Zorro','Tucán','Pingüino'];
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),ic=n=>`<svg aria-hidden="true"><use href="#c${n}"/></svg>`,an=n=>`<svg aria-hidden="true"><use href="#a${n}"/></svg>`;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,rnd=n=>Math.floor(Math.random()*n);
+const pl=a=>({n:'',a,l:2,pos:a*6,m:[],ok:0,tot:0});
+let S={ph:'setup',ps:[pl(0),pl(1)],clock:false,used:[],hoy:[],goal:6,t:0,die:0,st:0,q:null},busy=false,tick=0,quitAsk=0;
+const save=()=>{try{localStorage.setItem('pregunton',JSON.stringify(S))}catch{}};
+const me=()=>S.ps[S.t],name=p=>p.n.trim()||AN[p.a];
+
+// Tablero
+const P=document.createElementNS('http://www.w3.org/2000/svg','path'),D='M70 40C130 10 160 60 215 38C270 15 335 35 328 95C322 145 345 175 326 225C308 275 345 310 318 355C290 400 235 370 185 384C130 400 60 402 36 350C15 300 50 270 34 215C20 165 45 140 30 100C25 70 40 52 70 40Z';
+P.setAttribute('d',D);const LEN=P.getTotalLength(),XY=T.map((_,i)=>{const p=P.getPointAtLength(LEN*i/N);return[p.x,p.y]});
+const PIP={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+const tree=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="4" cy="2" rx="20" ry="5" fill="#0003"/><rect x="-3" y="-16" width="6" height="18" fill="#7d4e28"/><circle cy="-30" r="18" fill="#3f8f3c"/><path d="M0-48a18 18 0 0 1 0 36q10-18 0-36z" fill="#2f7331"/></g>`;
+function drawBoard(){
+ const tg=S.ph==='move'&&!busy?[(me().pos+N-S.die)%N,(me().pos+S.die)%N]:[];
+ let h=`<rect width="360" height="424" rx="26" fill="var(--grass)"/><path d="M0 250Q90 215 180 262T360 240V398a26 26 0 0 1-26 26H26a26 26 0 0 1-26-26z" fill="var(--grass2)"/><path d="M110 300q20-28 70-20t66 22-40 34-84-6-12-30z" fill="var(--water)"/><path d="M140 304q14-6 28 0M186 316q14-6 28 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>${tree(92,140,1)}${tree(264,150,1.15)}${tree(262,262,.8)}${tree(88,262,.75)}<path d="${D}" fill="none" stroke="#0002" stroke-width="52" transform="translate(0 4)"/><path d="${D}" fill="none" stroke="var(--road)" stroke-width="50"/>`;
+ h+=T.map((c,i)=>{const[x,y]=XY[i],t=tg.includes(i);return`<g class="${t?'tgt':''}" data-i="${i}"><circle cx="${x}" cy="${y+2.500}" r="21" fill="#0004"/><circle cx="${x}" cy="${y}" r="21" fill="${CATS[c][1]}"/><use href="#c${c}" x="${x-12}" y="${y-12}" width="24" height="24" fill="#fff" color="#fff"/>${t?`<circle class="ring" cx="${x}" cy="${y}" r="24"/>`:''}</g>`}).join('');
+ h+=`<g transform="translate(145 165)"><rect x="3" y="7" width="70" height="70" rx="16" fill="#0004"/><rect width="70" height="70" rx="16" fill="#fff"/><path d="M0 54v0a16 16 0 0 0 16 16h38a16 16 0 0 0 16-16q-35 8-70 0z" fill="#e8dfca"/>${S.die?PIP[S.die].map(k=>`<circle cx="${17+k%3*18}" cy="${17+Math.floor(k/3)*18}" r="7" fill="#d93a1f"/>`).join(''):'<text x="35" y="52" text-anchor="middle" font-size="48" fill="#d93a1f">?</text>'}</g>`;
+ h+=S.ps.map((p,i)=>({p,i})).sort((a,b)=>(a.i===S.t)-(b.i===S.t)).map(({p,i})=>{const[x,y]=XY[p.v??p.pos],g=S.ps.filter(o=>(o.v??o.pos)===(p.v??p.pos)),k=g.indexOf(p),dx=(k-(g.length-1)/2)*15,z=i===S.t?42:34;return`<g pointer-events="none"><ellipse cx="${x+dx}" cy="${y+8}" rx="${z*.36}" ry="5" fill="#0006"/><use href="#a${p.a}" x="${x+dx-z/2}" y="${y-z*.8}" width="${z}" height="${z}"/></g>`}).join('');
+ $('board').innerHTML=h;
+}
+const cbtn=(c,at,pre='',post='')=>`<button class="cat" style="background:${CATS[c][1]}" ${at}>${pre}${ic(c)}<span>${CATS[c][0]}</span>${post}</button>`;
+function draw(){
+ $('setup').hidden=S.ph!=='setup';$('game').hidden=S.ph==='setup';
+ if(S.ph==='setup')return drawSetup();
+ drawBoard();const p=me(),full=p.m.length>=S.goal;
+ $('say').innerHTML=an(p.a)+`<span>${esc(name(p))}: ${busy?'en camino…':S.ph==='move'?`sacaste ${S.die}, ¿para dónde vas?`:S.ph==='pick'?'elegí la categoría':full?'¡ya tenés las medallas!':S.again?'tirá de nuevo':'te toca tirar'}</span>`;
+ $('act').innerHTML=busy?'':S.ph==='move'?`<div class="two">${cbtn(T[(p.pos+N-S.die)%N],'data-m="-1"','<span aria-label="Hacia atrás">◀</span>')}${cbtn(T[(p.pos+S.die)%N],'data-m="1"','','<span aria-label="Hacia adelante">▶</span>')}</div>`:S.ph==='pick'?`<div class="two">${[0,1,2,3,4,5].map(c=>cbtn(c,`data-c="${c}"`,'',p.m.includes(c)?'<span aria-label="ya la tenés">✓</span>':'')).join('')}</div>`:S.ph==='roll'?`<button class="go" id="roll">${full?'Ir a la pregunta final':'Tirar el dado'}</button>`:'';
+ $('score').innerHTML=S.ps.map((o,i)=>`<div class="sc ${i===S.t?'on':''}">${an(o.a)}<b>${esc(name(o))}</b><span class="md" role="img" aria-label="${o.m.length} de ${S.goal} medallas">${(S.goal===6?[0,1,2,3,4,5]:[...o.m,-1,-1,-1].slice(0,S.goal)).map(c=>`<i ${o.m.includes(c)?`style="background:${CATS[c][1]}"`:''}>${o.m.includes(c)?ic(c):''}</i>`).join('')}</span></div>`).join('');
+ $('quit').textContent=quitAsk?'¿Seguro? Tocá otra vez para terminar':'Terminar partida';
+ drawQ();
+}
+function drawSetup(){
+ closeQ();
+ $('rows').innerHTML=S.ps.map((p,i)=>`<div class="pl">${an(p.a)}<input id="n${i}" maxlength="14" aria-label="Nombre del jugador ${i+1}" placeholder="${AN[p.a]}" value="${esc(p.n)}" autocomplete="off"><select id="l${i}" aria-label="Nivel">${['Chicos','Grandes','Mezcla','Expertos'].map((t,k)=>`<option value="${k}" ${p.l===k?'selected':''}>${t}</option>`).join('')}</select>${S.ps.length>1?`<button data-x="${i}" aria-label="Quitar jugador ${i+1}">×</button>`:'<span></span>'}</div>`).join('');
+ $('add').hidden=S.ps.length>3;$('clock').checked=S.clock;$(S.goal===3?'g3':'g6').checked=true;
+}
+// Preguntas
+const resp=q=>q.o[0].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^(el|la|los|las|un|una|con|en) /,'');
+function ask(c,fin=false){
+ const p=me(),id=i=>c+'-'+i,all=Q[c].map((q,i)=>i),fit=all.filter(i=>p.l===2?Q[c][i].l<2:Q[c][i].l===p.l);
+ const cerca=i=>p.l===3?Q[c][i].l===1:Q[c][i].l<2,nuevaHoy=i=>!S.hoy.includes(id(i)),otraResp=i=>!S.hoy.some(u=>{const[a,b]=u.split('-');return resp(Q[a][b])===resp(Q[c][i])}),jamas=i=>!S.used.includes(id(i));
+ // De lo mejor a lo menos malo: nunca vista y con respuesta nueva; vista en otra partida; y si se agota su nivel, del otro nivel.
+ let pool=[];
+ for(const t of[i=>fit.includes(i)&&jamas(i)&&otraResp(i),i=>fit.includes(i)&&nuevaHoy(i)&&otraResp(i),i=>cerca(i)&&nuevaHoy(i)&&otraResp(i),i=>cerca(i)&&nuevaHoy(i),i=>fit.includes(i)]){pool=all.filter(t);if(pool.length)break}
+ // Entre las ya vistas, primero las que salieron hace más tiempo.
+ const viejas=pool.map(i=>[S.used.indexOf(id(i)),i]).sort((a,b)=>a[0]-b[0]);
+ const i=viejas[0][0]<0?pool.filter(jamas)[rnd(pool.filter(jamas).length)]:viejas[0][1];
+ S.used=S.used.filter(u=>u!==id(i));S.used.push(id(i));S.hoy.push(id(i));
+ const o=[0,1,2,3];for(let k=3;k;k--){const j=rnd(k+1);[o[k],o[j]]=[o[j],o[k]]}
+ S.q={c,i,o,fin,a:null};S.ph='q';save();draw();
+}
+function closeQ(){clearInterval(tick);tick=0;if($('dlg').open)$('dlg').close()}
+function drawQ(){
+ if(S.ph!=='q'&&S.ph!=='win')return closeQ();
+ const p=me(),d=$('dlg');
+ if(S.ph==='win'){clearInterval(tick);d.style.setProperty('--c','#c9431b');$('q').className='q win';
+  $('q').innerHTML=an(p.a)+`<h2 style="margin:0">¡Ganó ${esc(name(p))}!</h2><div>${S.ps.map(o=>`${esc(name(o))}: ${o.ok} bien de ${o.tot}`).join('<br>')}</div><button class="next" id="again">Jugar otra</button>`}
+ else{const{c,i,o,fin,a}=S.q,q=Q[c][i],done=a!==null,ok=a===0;d.style.setProperty('--c',CATS[c][1]);$('q').className='q';
+  $('q').innerHTML=`<header>${ic(c)}<span>${fin?'Pregunta final: ':''}${CATS[c][0]}</span><span>${esc(name(p))}</span></header>${S.clock&&!done?'<div class="bar"><i id="tb"></i></div>':''}<h2>${esc(q.q)}</h2>${o.map(k=>`<button class="o ${done?k===0?'ok':k===a?'no':'':''}" data-o="${k}" ${done?'disabled':''}>${esc(q.o[k])}</button>`).join('')}${done?`<div class="big" style="font-size:24px" role="status">${ok?S.won?'¡Correcto! Ganaste la medalla.':'¡Correcto!':a===-1?'Se acabó el tiempo.':'No era esa.'}</div><button class="next" id="next">Seguir</button>`:''}`;
+  clearInterval(tick);
+  if(S.clock&&!done){const end=Date.now()+30000;tick=setInterval(()=>{const r=end-Date.now();if(r<=0)answer(-1);else $('tb').style.width=r/300+'%'},200)}}
+ if(!d.open)d.showModal();
+ if(S.ph==='q'&&S.q.a!==null)$('next').scrollIntoView({block:'nearest'});
+}
+function answer(a){
+ if(S.ph!=='q'||S.q.a!==null)return;const p=me();S.q.a=a;p.tot++;S.won=false;
+ if(a===0){p.ok++;S.st++;if(!S.q.fin&&!p.m.includes(S.q.c)){p.m.push(S.q.c);S.won=true}}
+ save();draw();
+}
+function next(){
+ const ok=S.q.a===0,p=me();
+ if(ok&&S.q.fin){S.ph='win';save();return draw()}
+ S.die=0;S.q=null;S.ph='roll';S.again=ok&&S.st<(S.goal===3?2:3);
+ if(!S.again){S.t=(S.t+1)%S.ps.length;S.st=0}
+ save();draw();
+}
+// Dado y movimiento
+function roll(){
+ if(busy||S.ph!=='roll')return;
+ if(me().m.length>=S.goal)return ask(rnd(6),true);
+ const f=1+rnd(6);let k=calm?0:8;busy=true;draw();
+ const go=()=>{if(k-->0){S.die=1+rnd(6);drawBoard();setTimeout(go,70)}else{S.die=f;busy=false;S.ph='move';save();draw()}};go();
+}
+function move(d){
+ if(busy||S.ph!=='move')return;const p=me(),from=p.pos;let k=0;const n=S.die;
+ busy=true;p.pos=(from+d*n+N)%N;p.v=from;draw();
+ const go=()=>{if(k<n&&!calm){k++;p.v=(from+d*k+N)%N;drawBoard();setTimeout(go,190)}
+  else{delete p.v;busy=false;const c=T[p.pos];if(c<6)ask(c);else{S.ph=c===6?'pick':'roll';if(c===7){S.again=true;S.die=0}save();draw()}}};
+ setTimeout(go,150);
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,.tgt');if(!b)return;const d=b.dataset;
+ if(quitAsk&&b.id!=='quit')quitAsk=0;
+ if(b.id==='add'){const a=[0,1,2,3].find(x=>!S.ps.some(p=>p.a===x));S.ps.push(pl(a));save();draw()}
+ else if(d.x){S.ps.splice(+d.x,1);save();draw()}
+ else if(b.id==='start'){Object.assign(S,{ph:'roll',hoy:[],t:0,st:0,die:0,q:null,again:false});S.ps=S.ps.map(p=>({...pl(p.a),n:p.n,l:p.l}));save();draw();scrollTo(0,0)}
+ else if(b.id==='roll')roll();
+ else if(d.m)move(+d.m);
+ else if(d.i)move((me().pos+S.die)%N===+d.i?1:-1);
+ else if(d.c)ask(+d.c);
+ else if(d.o)answer(+d.o);
+ else if(b.id==='next')next();
+ else if(b.id==='again'){S.ph='setup';save();draw()}
+ else if(b.id==='quit'&&!busy){if(quitAsk){quitAsk=0;S.ph='setup';save()}else quitAsk=1;draw()}
+});
+$('rows').addEventListener('input',e=>{const p=S.ps[+e.target.id.slice(1)];if(e.target.id[0]==='n')p.n=e.target.value;else p.l=+e.target.value;save()});
+$('dur').onchange=e=>{S.goal=+e.target.value;save()};
+$('clock').onchange=e=>{S.clock=e.target.checked;save()};
+$('dlg').addEventListener('cancel',e=>e.preventDefault());
+const boot=d=>{let s=d?.S;try{s=s||JSON.parse(localStorage.getItem('pregunton'))}catch{}
+ if(s?.ps?.length&&s.ph){s.ps.forEach(p=>delete p.v);S={...S,...s}}draw()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));
+if(hot?.ready)hot.ready(boot);else boot(hot?.data);
+}
+</script>
+<script>
+{
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+const b=document.getElementById('inst'),app=matchMedia('(display-mode:standalone)').matches||navigator.standalone;let ev;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});
+addEventListener('appinstalled',()=>b.hidden=true);
+b.addEventListener('click',()=>{ev?.prompt();ev=null;b.hidden=true});
+if(!app&&/iPhone|iPad|iPod/.test(navigator.userAgent))document.getElementById('ios').hidden=false;
+}
+</script>
+</body>
+</html>
