@@ -76,7 +76,7 @@ li{margin-bottom:6px}
 </svg>
 <div class="wrap">
 <h1>El Preguntón</h1>
-<div>Juntá medallas contestando preguntas. Pasen el celular en cada turno.</div>
+<div>Juntá medallas en los casilleros dorados. Pasen el celular en cada turno.</div>
 <div id="rows"></div>
 <fieldset id="dur"><legend>Duración</legend><label><input type="radio" name="g" id="g3" value="3"><span><b>Corta</b>3 medallas</span></label><label><input type="radio" name="g" id="g6" value="6" checked><span><b>Larga</b>6 medallas</span></label></fieldset>
 <div class="opts"><button class="soft" id="add">Agregar jugador</button><label class="chk"><input type="checkbox" id="clock"> Reloj de 30 segundos</label></div>
@@ -85,8 +85,9 @@ li{margin-bottom:6px}
 <p id="ios" hidden>Para instalarlo en iPhone: abrí este link en Safari, tocá Compartir y elegí "Agregar a inicio".</p>
 <details><summary>Cómo se juega</summary><ol>
 <li>Tirá el dado y elegí para qué lado ir. Cada casillero es una categoría.</li>
-<li>Si contestás bien, ganás la medalla de esa categoría y seguís tirando, hasta tres aciertos por turno (dos en la partida corta).</li>
-<li>En la estrella elegís la categoría. En el dado, tirás de nuevo.</li>
+<li>Solo dan medalla los seis casilleros grandes con borde dorado, uno por categoría. En los demás, si acertás, seguís tirando.</li>
+<li>Podés tener hasta tres aciertos por turno (dos en la partida corta).</li>
+<li>En la estrella elegís la categoría y jugás por su medalla. En el dado, tirás de nuevo.</li>
 <li>El primero que junta las medallas gana: tres distintas en la corta, las seis en la larga.</li>
 </ol>Cada jugador elige su nivel, así chicos y grandes juegan juntos. Mezcla combina Chicos y Grandes. Expertos tiene sus propias preguntas, bien difíciles.</details>
 </div></main>
@@ -99,7 +100,7 @@ li{margin-bottom:6px}
 @keyframes p{to{stroke-width:8}}
 #say{font-size:24px;display:flex;gap:10px;align-items:center;margin-bottom:10px}#say svg{width:44px;height:44px;flex:none}
 #act{display:grid;gap:10px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.cat{color:#fff;min-height:56px;display:flex;align-items:center;justify-content:center;gap:8px;text-align:left;line-height:1.15}.cat svg{width:24px;height:24px;flex:none;fill:currentColor}
+.cat{color:#fff;min-height:56px;display:flex;align-items:center;justify-content:center;gap:8px;text-align:left;line-height:1.15}.cat small{display:block;font-size:13px}.cat svg{width:24px;height:24px;flex:none;fill:currentColor}
 #score{display:grid;gap:8px;margin-top:14px}
 .sc{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--card);border-radius:14px;padding:6px 10px}
 .sc.on{box-shadow:0 0 0 3px var(--btn)}.sc>svg{width:34px;height:34px}.sc b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -676,13 +677,165 @@ const EX2=[`¿Cómo se llama el aparato masticador de los erizos de mar?|Lintern
 ¿Quién lideraba la banda Pescado Rabioso?|Luis Alberto Spinetta|Pappo|Litto Nebbia|Moris`];
 // Expertos de la primera tanda que resultaron fáciles: pasan a Grandes sin cambiar de número.
 const BAJAN=new Set('0-53 0-54 0-63 0-65 0-66 0-67 0-64 0-61 0-52 1-61 1-64 1-59 1-69 1-54 1-58 1-67 1-53 2-53 2-55 2-56 2-57 2-59 2-63 2-66 2-52 2-64 2-65 2-60 2-61 2-58 3-50 3-52 3-56 3-68 3-65 3-69 3-61 3-53 3-62 3-54 3-64 4-52 4-57 4-58 4-61 4-64 4-66 4-67 4-55 4-62 5-50 5-51 5-52 5-64 5-67 5-66 5-59 5-68 5-54 5-62 5-55 5-63 5-61 5-57'.split(' '));
+// Más preguntas de Chicos y de Grandes.
+const MAS2=[[`¿Qué animal hace "cuac"?|El pato|La gallina|El chancho|El cuervo
+¿De qué animal se saca la lana?|De la oveja|De la vaca|Del chancho|Del caballo
+¿Qué animal hiberna en invierno en los bosques del norte?|El oso pardo|La gallina|El camello|El mono
+¿Cómo se llama la casa de las abejas?|Colmena|Madriguera|Hormiguero|Pecera
+¿Qué animal tiene rayas blancas y negras y parece un caballo?|La cebra|El burro|El tapir|El tigre
+¿Cómo se llama la cría del caballo?|Potrillo|Ternero|Cachorro|Pollito
+¿Qué animal teje una red para atrapar insectos?|La araña|La oruga|La hormiga|El escorpión
+¿De qué animal es la cría llamada renacuajo?|De la rana|Del pez|De la tortuga|Del cangrejo
+¿Cuántos brazos tiene un pulpo?|Ocho|Seis|Diez|Cinco
+¿Qué animal es el mejor amigo de la zanahoria en los dibujitos?|El conejo|El zorro|El gato|El lobo
+¿Qué animal tiene púas y se hace una bolita?|El erizo|El topo|La nutria|El hurón
+¿Qué come un animal herbívoro?|Plantas|Carne|Peces|Insectos
+¿Qué animal construye diques en los ríos con ramas?|El castor|La nutria|El pato|El hipopótamo
+¿Qué animal marino tiene pinzas y camina de costado?|El cangrejo|El delfín|La medusa|El caballito de mar
+¿Qué ave caza de noche y gira mucho la cabeza?|La lechuza|El gorrión|El tucán|La golondrina`,
+`¿Cuál es el animal nacional de Escocia?|El unicornio|El león|El ciervo|El águila
+¿Cómo se llama el macho de la abeja?|Zángano|Obrero|Avispón|Abejorro
+¿Qué felino no puede retraer del todo sus garras?|El guepardo|El puma|El leopardo|El gato montés
+¿Qué animal duerme de pie gracias al bloqueo de sus patas?|El caballo|El perro|El conejo|El gato
+¿Qué insecto transmite el dengue?|El mosquito Aedes aegypti|La vinchuca|El tábano|La garrapata
+¿Cuántas cámaras tiene el corazón de un mamífero?|Cuatro|Dos|Tres|Seis
+¿Qué primate es el más grande?|El gorila|El orangután|El chimpancé|El mandril
+¿Cómo se llama el conjunto de peces que nadan juntos?|Cardumen|Jauría|Piara|Enjambre
+¿Qué animal es la orca?|Un delfín|Un tiburón|Una foca|Un pez gigante
+¿Cuál es el ciervo autóctono de los bosques patagónicos, en peligro de extinción?|El huemul|El ciervo colorado|El alce|El reno`],
+[`¿Cómo se llama nuestro planeta?|La Tierra|Marte|Venus|Saturno
+¿Cuál es la capital de Italia?|Roma|Milán|Venecia|Nápoles
+¿En qué país está el Cristo Redentor?|Brasil|México|Colombia|Portugal
+¿En qué ciudad está la Torre Eiffel?|París|Londres|Berlín|Madrid
+¿Qué país tiene canguros y koalas salvajes?|Australia|Sudáfrica|India|Canadá
+¿Qué punto cardinal es opuesto al norte?|El sur|El este|El oeste|El noroeste
+¿Cuál es la capital de Perú?|Lima|Cusco|Quito|La Paz
+¿Cuántos colores tiene la bandera argentina sin contar el sol?|Dos|Tres|Cuatro|Uno
+¿Qué continente está cubierto casi por completo de hielo?|La Antártida|Europa|Oceanía|África
+¿Cuál es la capital de Inglaterra?|Londres|Liverpool|Dublín|Edimburgo
+¿Qué país tiene un círculo rojo sobre fondo blanco en su bandera?|Japón|China|Turquía|Suiza
+¿Qué río separa la ciudad de Buenos Aires de Uruguay?|El Río de la Plata|El Paraná|El Salado|El Colorado
+¿En qué provincia argentina está Bariloche?|Río Negro|Neuquén|Chubut|Mendoza
+¿Cómo se llama una porción de tierra rodeada de agua por todos lados?|Isla|Península|Bahía|Cabo
+¿Qué océano baña la costa de Mar del Plata?|El Atlántico|El Pacífico|El Índico|El Ártico`,
+`¿Cuál es la capital de Portugal?|Lisboa|Oporto|Coímbra|Braga
+¿Cuál es la capital de Grecia?|Atenas|Salónica|Esparta|Heraclión
+¿Qué río es el más largo de Francia?|El Loira|El Sena|El Ródano|El Garona
+¿Qué cordillera separa España de Francia?|Los Pirineos|Los Alpes|Los Cárpatos|Los Apeninos
+¿En qué país está el Taj Mahal?|India|Pakistán|Irán|Bangladesh
+¿Cuál es la capital de Ecuador?|Quito|Guayaquil|Cuenca|Manta
+¿En qué país están los fiordos de Geiranger y Oslo?|Noruega|Finlandia|Suecia|Dinamarca
+¿Cuál es la capital de Corea del Sur?|Seúl|Busan|Pionyang|Incheon
+¿En qué provincia argentina está el Valle de la Luna, Ischigualasto?|San Juan|La Rioja|San Luis|Catamarca
+¿Cuál es la capital de la provincia de Chubut?|Rawson|Trelew|Puerto Madryn|Esquel`],
+[`¿Cómo se llamaban las personas que atacaban barcos para robar tesoros?|Piratas|Vaqueros|Faraones|Caballeros
+¿Qué colores eligió Belgrano para la bandera?|Celeste y blanco|Rojo y blanco|Verde y amarillo|Azul y oro
+¿Dónde pintaban animales los hombres prehistóricos?|En las cavernas|En libros|En pantallas|En vidrios
+¿En qué viajaba la gente antes de los autos?|En carreta|En subte|En avión|En moto
+¿Qué construyeron los antiguos egipcios como tumbas de sus reyes?|Pirámides|Castillos|Faros|Rascacielos
+¿Cómo se llama el edificio histórico donde se declaró la Independencia argentina?|Casa de Tucumán|Cabildo de Luján|Casa Rosada|Teatro Colón
+¿Qué edificio de la Plaza de Mayo fue clave en mayo de 1810?|El Cabildo|El Obelisco|El Congreso|La Usina del Arte
+¿De qué país era Napoleón emperador?|Francia|España|Rusia|Grecia
+¿Qué animal gigante y lanudo vivió en la Edad de Hielo?|El mamut|El hipopótamo|El avestruz|El camello
+¿Quiénes usaban armadura y peleaban a caballo en la Edad Media?|Los caballeros|Los astronautas|Los piratas|Los bomberos
+¿Qué fecha se celebra la Revolución de Mayo?|25 de mayo|9 de julio|20 de junio|17 de agosto
+¿Con qué material hacían herramientas en la Edad de Piedra?|Piedra|Plástico|Aluminio|Vidrio
+¿En qué lugar fue por primera vez una persona en 1969?|La Luna|Marte|El fondo del mar|El Polo Norte
+¿En qué idioma hablaban los antiguos romanos?|Latín|Inglés|Árabe|Alemán
+¿Qué prócer recordamos el 17 de agosto?|San Martín|Belgrano|Sarmiento|Moreno`,
+`¿En qué año asumió Raúl Alfonsín como presidente?|1983|1982|1985|1989
+¿En qué año fue la Guerra de Malvinas?|1982|1978|1980|1984
+¿Quién lideró la independencia de la India con la no violencia?|Mahatma Gandhi|Jawaharlal Nehru|Indira Gandhi|Nelson Mandela
+¿Qué presidente estadounidense abolió la esclavitud durante la Guerra de Secesión?|Abraham Lincoln|George Washington|Ulysses Grant|Andrew Jackson
+¿En qué año empezó la Primera Guerra Mundial?|1914|1912|1918|1939
+¿Quién fue la primera presidenta mujer de la Argentina?|María Estela Martínez de Perón|Cristina Fernández|Eva Perón|Alicia Moreau
+¿Qué presidente estadounidense fue asesinado en Dallas en 1963?|John F. Kennedy|Lyndon Johnson|Richard Nixon|Harry Truman
+¿Quién fue el primer hombre en viajar al espacio?|Yuri Gagarin|Alan Shepard|John Glenn|Neil Armstrong
+¿En qué año se hundió el Titanic?|1912|1905|1915|1921
+¿Qué país atacó Pearl Harbor en 1941?|Japón|Alemania|Italia|Unión Soviética`],
+[`¿De qué color se ve el cielo despejado de día?|Celeste|Verde|Violeta|Rojo
+¿Cuántos días tiene una semana?|Siete|Cinco|Seis|Diez
+¿Qué parte del cuerpo usamos para oler?|La nariz|La oreja|La rodilla|El codo
+¿Qué nos da luz y calor durante el día?|El Sol|La Luna|Marte|Un cometa
+¿Cuánto es 9 × 6?|54|56|45|63
+¿Cuántos meses tiene un año?|Doce|Diez|Once|Trece
+¿Qué se forma cuando el agua líquida se calienta y pasa al aire?|Vapor|Hielo|Arena|Nieve
+¿Qué usan los médicos para escuchar el corazón?|El estetoscopio|El telescopio|La lupa|El martillo
+¿Cuántos lados tiene un triángulo?|Tres|Cuatro|Cinco|Seis
+¿Qué animal extinto estudia un paleontólogo, entre otros fósiles?|El dinosaurio|La vaca|El canario|El gato
+¿Qué parte de la planta suele ser verde y recibe la luz?|La hoja|La raíz|La semilla|El tronco
+¿Cuánto es la mitad de 50?|25|20|30|15
+¿Qué órganos usamos para respirar?|Los pulmones|Los riñones|Los huesos|Los oídos
+¿Cuántos centímetros tiene un metro?|Cien|Diez|Mil|Cincuenta
+¿Qué instrumento agranda cosas muy chiquitas, como las células?|El microscopio|El telescopio|El termómetro|La brújula`,
+`¿Cuál es el símbolo químico de la plata?|Ag|Pt|Pl|Au
+¿Cuál es el símbolo químico del hierro?|Fe|Hi|Ir|Fr
+¿Cuál es el planeta más cercano al Sol?|Mercurio|Venus|La Tierra|Marte
+¿Qué órgano produce la bilis?|El hígado|El páncreas|El bazo|El estómago
+¿Cuál es la raíz cuadrada de 144?|12|14|11|16
+¿Qué gas producen las plantas en la fotosíntesis?|Oxígeno|Nitrógeno|Metano|Helio
+¿Qué escala se usó para medir la magnitud de los terremotos?|Richter|Mohs|Celsius|Beaufort
+¿Qué células de la sangre transportan el oxígeno?|Los glóbulos rojos|Los glóbulos blancos|Las plaquetas|Las neuronas
+¿Cómo se llama la galaxia donde está la Tierra?|Vía Láctea|Andrómeda|Sombrero|Triángulo
+¿A qué velocidad aproximada viaja la luz en el vacío?|300.000 km por segundo|30.000 km por segundo|3.000 km por segundo|1.200 km por hora`],
+[`¿Con qué se juega al tenis para pegarle a la pelota?|Con una raqueta|Con un palo|Con el pie|Con un guante
+¿Qué medalla gana el primero?|Oro|Plata|Bronce|Cobre
+¿Cuánto dura un partido de fútbol, sin contar el descuento?|90 minutos|60 minutos|45 minutos|120 minutos
+¿Dónde se practica la natación?|En una pileta|En una pista de hielo|En una cancha de césped|En un ring
+¿Qué parte del cuerpo no puede usar un jugador de campo en el fútbol?|La mano|La cabeza|El pecho|La rodilla
+¿Cómo se llama el estadio de River Plate?|Monumental|La Bombonera|El Cilindro|El Nuevo Gasómetro
+¿Qué usa un ciclista para competir?|Una bicicleta|Una moto|Unos patines|Un kayak
+¿Qué país tiene el apodo "La Albiceleste" en fútbol?|Argentina|Uruguay|Chile|España
+¿Qué deporte se juega en un ring con guantes?|Boxeo|Tenis|Golf|Vóley
+¿Qué número llevaba Maradona en la Selección de 1986?|10|9|7|5
+¿Con qué se golpea la pelotita en el golf?|Con un palo|Con una raqueta|Con la mano|Con el pie
+¿Qué hace el arquero?|Evita los goles|Cobra las faltas|Dirige al equipo|Corta el pasto
+¿Qué se pone un esquiador en los pies?|Esquíes|Aletas|Rollers|Botines con tapones
+¿Cómo se llama la formación de empuje entre delanteros en el rugby?|Scrum|Córner|Saque|Penal
+¿En qué deporte se hace un "ace"?|Tenis|Fútbol|Natación|Ciclismo`,
+`¿Cuántos sets hay que ganar en un partido masculino de Grand Slam?|Tres|Dos|Cuatro|Cinco
+¿Cuántos tiempos tiene un partido de la NBA?|Cuatro cuartos|Dos tiempos|Tres tiempos|Cinco cuartos
+¿En qué país nació Roger Federer?|Suiza|Austria|Alemania|Suecia
+¿Quién hizo el gol argentino en la final de Brasil 2014?|Nadie, no hubo gol argentino|Gonzalo Higuaín|Lionel Messi|Rodrigo Palacio
+¿Quién dirigió a la Argentina campeona del mundo en 1986?|Carlos Bilardo|César Luis Menotti|Alfio Basile|Carlos Bianchi
+¿En qué deporte se destacó Luciana Aymar?|Hockey sobre césped|Tenis|Vóley|Natación
+¿Cuántos jugadores por equipo hay en rugby seven?|Siete|Diez|Nueve|Seis
+¿Quién hizo la mano de Dios?|Diego Maradona|Jorge Valdano|Jorge Burruchaga|Claudio Caniggia
+¿En qué deporte brilló Emanuel Ginóbili?|Básquet|Fútbol|Rugby|Handball
+¿Cuántos puntos vale un penal convertido en rugby?|Tres|Dos|Cinco|Uno`],
+[`¿Cómo se llama el ratón más famoso de Disney?|Mickey|Jerry|Pérez|Stuart
+¿Qué se usa para pintar sobre un lienzo?|Un pincel|Una cuchara|Un martillo|Un tenedor
+¿Cómo se llama la hermana de Elsa en Frozen?|Anna|Ariel|Mérida|Bella
+¿Qué instrumento de viento se toca en muchas escuelas primarias?|La flauta dulce|El violín|El piano|La guitarra eléctrica
+¿Qué color sale al mezclar rojo y amarillo?|Naranja|Verde|Violeta|Marrón
+¿Qué color sale al mezclar rojo y azul?|Violeta|Verde|Naranja|Gris
+¿Cuántos chanchitos escapan del lobo en el cuento?|Tres|Dos|Cuatro|Siete
+¿Qué fruta envenenada muerde Blancanieves?|Una manzana|Una pera|Una banana|Una uva
+¿De qué está hecho Pinocho?|De madera|De plástico|De trapo|De metal
+¿Qué personaje vive en una piña debajo del mar?|Bob Esponja|Nemo|Ariel|Popeye
+¿Qué princesa tiene el pelo larguísimo y vive en una torre?|Rapunzel|Cenicienta|Aurora|Mulán
+¿Cómo se llama el mejor amigo pelirrojo de Harry Potter?|Ron|Draco|Neville|Hagrid
+¿Qué sopa odia Mafalda?|Toda la sopa|Solo la de fideos|Solo la de zapallo|Solo la fría
+¿Quién es el guardián espacial de Toy Story?|Buzz Lightyear|Woody|Jessie|Señor Cara de Papa
+¿Cómo se llama el ogro verde que se casa con Fiona?|Shrek|Hulk|Grinch|Yoda`,
+`¿Quién escribió Romeo y Julieta?|William Shakespeare|Charles Dickens|Lord Byron|Molière
+¿Quién cantaba Mi Buenos Aires querido?|Carlos Gardel|Roberto Goyeneche|Edmundo Rivero|Julio Sosa
+¿Quién escribió 1984?|George Orwell|Aldous Huxley|Ray Bradbury|Isaac Asimov
+¿Quién dirigió Titanic y Avatar?|James Cameron|Peter Jackson|Ron Howard|Michael Bay
+¿Quién pintó El grito?|Edvard Munch|Gustav Klimt|Egon Schiele|Paul Klee
+¿Quién pintó El nacimiento de Venus?|Sandro Botticelli|Tiziano|Tintoretto|Giotto
+¿Quién es el autor de El eternauta, el guionista?|Héctor Germán Oesterheld|Hugo Pratt|Carlos Trillo|Robin Wood
+¿Quién pintó El beso, cubierto de dorado?|Gustav Klimt|Henri Matisse|Edvard Munch|Marc Chagall
+¿Quién escribió El señor de los anillos?|J. R. R. Tolkien|C. S. Lewis|George R. R. Martin|Terry Pratchett
+¿Quién escribió Drácula?|Bram Stoker|Mary Shelley|Edgar Allan Poe|Robert Louis Stevenson`]];
 // Las preguntas nuevas van siempre al final, en un bloque aparte, así las ya jugadas conservan su número.
-const Q=RAW.map((c,k)=>[c,MAS[k],['','','',EXP[k]],['','','',EX2[k]]].flatMap(z=>z.flatMap((t,l)=>!t?[]:t.split('\n').map(x=>{const[q,...o]=x.split('|');return{l,q,o}}))));
-Q.forEach((c,k)=>c.forEach((q,i)=>{if(BAJAN.has(k+'-'+i))q.l=1}));
-const T=[6,0,1,2,7,3,4,5,6,1,0,3,7,2,5,4,6,3,0,5,7,4,2,1],N=24,AN=['Carpincho','Zorro','Tucán','Pingüino'];
+const Q=RAW.map((c,k)=>[c,MAS[k],['','','',EXP[k]],['','','',EX2[k]],MAS2[k]].flatMap(z=>z.flatMap((t,l)=>!t?[]:t.split('\n').map(x=>{const[q,...o]=x.split('|');return{l,q,o}}))));
+Q.forEach((c,k)=>c.forEach((q,i)=>{if(BAJAN.has(k+'-'+i))q.l=1;if(q.q.startsWith('¿Cuántos kilómetros tiene aproximadamente una maratón'))q.l=9}));
+// Casilleros i%4===2: una sola medalla por categoría.
+const T=[6,0,4,3,5,1,2,6,0,7,5,4,2,1,3,6,7,4,0,3,7,2,1,5],MED=i=>i%4===2,N=24,AN=['Carpincho','Zorro','Tucán','Pingüino'];
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),ic=n=>`<svg aria-hidden="true"><use href="#c${n}"/></svg>`,an=n=>`<svg aria-hidden="true"><use href="#a${n}"/></svg>`;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,rnd=n=>Math.floor(Math.random()*n);
-const pl=a=>({n:'',a,l:2,pos:a*6,m:[],ok:0,tot:0});
+const pl=a=>({n:'',a,l:2,pos:0,m:[],ok:0,tot:0});
 let S={ph:'setup',ps:[pl(0),pl(1)],clock:false,used:[],hoy:[],goal:6,t:0,die:0,st:0,q:null},busy=false,tick=0,quitAsk=0;
 const save=()=>{try{localStorage.setItem('pregunton',JSON.stringify(S))}catch{}};
 const me=()=>S.ps[S.t],name=p=>p.n.trim()||AN[p.a];
@@ -696,18 +849,18 @@ const tree=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx
 function drawBoard(){
  const tg=S.ph==='move'&&!busy?[(me().pos+N-S.die)%N,(me().pos+S.die)%N]:[];
  let h=`<rect width="360" height="424" rx="26" fill="var(--grass)"/><path d="M0 250Q90 215 180 262T360 240V398a26 26 0 0 1-26 26H26a26 26 0 0 1-26-26z" fill="var(--grass2)"/><path d="M110 300q20-28 70-20t66 22-40 34-84-6-12-30z" fill="var(--water)"/><path d="M140 304q14-6 28 0M186 316q14-6 28 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>${tree(92,140,1)}${tree(264,150,1.15)}${tree(262,262,.8)}${tree(88,262,.75)}<path d="${D}" fill="none" stroke="#0002" stroke-width="52" transform="translate(0 4)"/><path d="${D}" fill="none" stroke="var(--road)" stroke-width="50"/>`;
- h+=T.map((c,i)=>{const[x,y]=XY[i],t=tg.includes(i);return`<g class="${t?'tgt':''}" data-i="${i}"><circle cx="${x}" cy="${y+2.500}" r="21" fill="#0004"/><circle cx="${x}" cy="${y}" r="21" fill="${CATS[c][1]}"/><use href="#c${c}" x="${x-12}" y="${y-12}" width="24" height="24" fill="#fff" color="#fff"/>${t?`<circle class="ring" cx="${x}" cy="${y}" r="24"/>`:''}</g>`}).join('');
+ h+=T.map((c,i)=>{const[x,y]=XY[i],t=tg.includes(i);return`<g class="${t?'tgt':''}" data-i="${i}"><circle cx="${x}" cy="${y+2.5}" r="${MED(i)?27:19}" fill="#0004"/>${MED(i)?`<circle cx="${x}" cy="${y}" r="27" fill="#ffc21a" stroke="#2b1a0e" stroke-width="2"/>`:''}<circle cx="${x}" cy="${y}" r="${MED(i)?21:19}" fill="${CATS[c][1]}"/><use href="#c${c}" x="${x-12}" y="${y-12}" width="24" height="24" fill="#fff" color="#fff"/>${t?`<circle class="ring" cx="${x}" cy="${y}" r="${MED(i)?29:22}"/>`:''}</g>`}).join('');
  h+=`<g transform="translate(145 165)"><rect x="3" y="7" width="70" height="70" rx="16" fill="#0004"/><rect width="70" height="70" rx="16" fill="#fff"/><path d="M0 54v0a16 16 0 0 0 16 16h38a16 16 0 0 0 16-16q-35 8-70 0z" fill="#e8dfca"/>${S.die?PIP[S.die].map(k=>`<circle cx="${17+k%3*18}" cy="${17+Math.floor(k/3)*18}" r="7" fill="#d93a1f"/>`).join(''):'<text x="35" y="52" text-anchor="middle" font-size="48" fill="#d93a1f">?</text>'}</g>`;
  h+=S.ps.map((p,i)=>({p,i})).sort((a,b)=>(a.i===S.t)-(b.i===S.t)).map(({p,i})=>{const[x,y]=XY[p.v??p.pos],g=S.ps.filter(o=>(o.v??o.pos)===(p.v??p.pos)),k=g.indexOf(p),dx=(k-(g.length-1)/2)*15,z=i===S.t?42:34;return`<g pointer-events="none"><ellipse cx="${x+dx}" cy="${y+8}" rx="${z*.36}" ry="5" fill="#0006"/><use href="#a${p.a}" x="${x+dx-z/2}" y="${y-z*.8}" width="${z}" height="${z}"/></g>`}).join('');
  $('board').innerHTML=h;
 }
-const cbtn=(c,at,pre='',post='')=>`<button class="cat" style="background:${CATS[c][1]}" ${at}>${pre}${ic(c)}<span>${CATS[c][0]}</span>${post}</button>`;
+const cbtn=(c,at,pre='',post='',med=false)=>`<button class="cat" style="background:${CATS[c][1]}" ${at}>${pre}${ic(c)}<span>${CATS[c][0]}${med?`<small>${me().m.includes(c)?'ya la tenés':'por la medalla'}</small>`:''}</span>${post}</button>`;
 function draw(){
  $('setup').hidden=S.ph!=='setup';$('game').hidden=S.ph==='setup';
  if(S.ph==='setup')return drawSetup();
  drawBoard();const p=me(),full=p.m.length>=S.goal;
- $('say').innerHTML=an(p.a)+`<span>${esc(name(p))}: ${busy?'en camino…':S.ph==='move'?`sacaste ${S.die}, ¿para dónde vas?`:S.ph==='pick'?'elegí la categoría':full?'¡ya tenés las medallas!':S.again?'tirá de nuevo':'te toca tirar'}</span>`;
- $('act').innerHTML=busy?'':S.ph==='move'?`<div class="two">${cbtn(T[(p.pos+N-S.die)%N],'data-m="-1"','<span aria-label="Hacia atrás">◀</span>')}${cbtn(T[(p.pos+S.die)%N],'data-m="1"','','<span aria-label="Hacia adelante">▶</span>')}</div>`:S.ph==='pick'?`<div class="two">${[0,1,2,3,4,5].map(c=>cbtn(c,`data-c="${c}"`,'',p.m.includes(c)?'<span aria-label="ya la tenés">✓</span>':'')).join('')}</div>`:S.ph==='roll'?`<button class="go" id="roll">${full?'¡Ganaste! Ver resultado':'Tirar el dado'}</button>`:'';
+ $('say').innerHTML=an(p.a)+`<span>${esc(name(p))}: ${busy?'en camino…':S.ph==='move'?`sacaste ${S.die}, ¿para dónde vas?`:S.ph==='pick'?'elegí por qué medalla jugás':full?'¡ya tenés las medallas!':S.again?'tirá de nuevo':'te toca tirar'}</span>`;
+ $('act').innerHTML=busy?'':S.ph==='move'?`<div class="two">${cbtn(T[(p.pos+N-S.die)%N],'data-m="-1"','<span aria-label="Hacia atrás">◀</span>','',MED((p.pos+N-S.die)%N))}${cbtn(T[(p.pos+S.die)%N],'data-m="1"','','<span aria-label="Hacia adelante">▶</span>',MED((p.pos+S.die)%N))}</div>`:S.ph==='pick'?`<div class="two">${[0,1,2,3,4,5].map(c=>cbtn(c,`data-c="${c}"`,'',p.m.includes(c)?'<span aria-label="ya la tenés">✓</span>':'')).join('')}</div>`:S.ph==='roll'?`<button class="go" id="roll">${full?'¡Ganaste! Ver resultado':'Tirar el dado'}</button>`:'';
  $('score').innerHTML=S.ps.map((o,i)=>`<div class="sc ${i===S.t?'on':''}">${an(o.a)}<b>${esc(name(o))}</b><span class="md" role="img" aria-label="${o.m.length} de ${S.goal} medallas">${(S.goal===6?[0,1,2,3,4,5]:[...o.m,-1,-1,-1].slice(0,S.goal)).map(c=>`<i ${o.m.includes(c)?`style="background:${CATS[c][1]}"`:''}>${o.m.includes(c)?ic(c):''}</i>`).join('')}</span></div>`).join('');
  $('quit').textContent=quitAsk?'¿Seguro? Tocá otra vez para terminar':'Terminar partida';
  drawQ();
@@ -719,7 +872,7 @@ function drawSetup(){
 }
 // Preguntas
 const resp=q=>q.o[0].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^(el|la|los|las|un|una|con|en) /,'');
-function ask(c,fin=false){
+function ask(c,med=false){
  const p=me(),id=i=>c+'-'+i,all=Q[c].map((q,i)=>i),fit=all.filter(i=>p.l===2?Q[c][i].l<2:Q[c][i].l===p.l);
  const cerca=i=>p.l===3?Q[c][i].l===1:Q[c][i].l<2,nuevaHoy=i=>!S.hoy.includes(id(i)),otraResp=i=>!S.hoy.some(u=>{const[a,b]=u.split('-');return resp(Q[a][b])===resp(Q[c][i])}),jamas=i=>!S.used.includes(id(i));
  // De lo mejor a lo menos malo: nunca vista y con respuesta nueva; vista en otra partida; y si se agota su nivel, del otro nivel.
@@ -730,7 +883,7 @@ function ask(c,fin=false){
  const i=viejas[0][0]<0?pool.filter(jamas)[rnd(pool.filter(jamas).length)]:viejas[0][1];
  S.used=S.used.filter(u=>u!==id(i));S.used.push(id(i));S.hoy.push(id(i));
  const o=[0,1,2,3];for(let k=3;k;k--){const j=rnd(k+1);[o[k],o[j]]=[o[j],o[k]]}
- S.q={c,i,o,fin,a:null};S.ph='q';save();draw();
+ S.q={c,i,o,med,a:null};S.ph='q';save();draw();
 }
 function closeQ(){clearInterval(tick);tick=0;if($('dlg').open)$('dlg').close()}
 function drawQ(){
@@ -738,8 +891,8 @@ function drawQ(){
  const p=me(),d=$('dlg');
  if(S.ph==='win'){clearInterval(tick);d.style.setProperty('--c','#c9431b');$('q').className='q win';
   $('q').innerHTML=an(p.a)+`<h2 style="margin:0">¡Ganaste, ${esc(name(p))}!</h2><div class="big" style="font-size:22px">Juntaste las ${S.goal} medallas</div><div>${S.ps.map(o=>`${esc(name(o))}: ${o.ok} bien de ${o.tot}`).join('<br>')}</div><button class="next" id="again">Jugar otra</button>`}
- else{const{c,i,o,fin,a}=S.q,q=Q[c][i],done=a!==null,ok=a===0;d.style.setProperty('--c',CATS[c][1]);$('q').className='q';
-  $('q').innerHTML=`<header>${ic(c)}<span>${fin?'Pregunta final: ':''}${CATS[c][0]}</span><span>${esc(name(p))} · ${NIV[p.l]}</span></header>${S.clock&&!done?'<div class="bar"><i id="tb"></i></div>':''}<h2>${esc(q.q)}</h2>${o.map(k=>`<button class="o ${done?k===0?'ok':k===a?'no':'':''}" data-o="${k}" ${done?'disabled':''}>${esc(q.o[k])}</button>`).join('')}${done?`<div class="big" style="font-size:24px" role="status">${ok?p.m.length>=S.goal?'¡Correcto! ¡Juntaste todas las medallas!':S.won?'¡Correcto! Ganaste la medalla.':'¡Correcto!':a===-1?'Se acabó el tiempo.':'No era esa.'}</div><button class="next" id="next">${ok&&p.m.length>=S.goal?'¡Ganaste! Ver resultado':'Seguir'}</button>`:''}`;
+ else{const{c,i,o,med,a}=S.q,q=Q[c][i],done=a!==null,ok=a===0;d.style.setProperty('--c',CATS[c][1]);$('q').className='q';
+  $('q').innerHTML=`<header>${ic(c)}<span>${CATS[c][0]}${med&&(!p.m.includes(c)||S.won)?' por la medalla':''}</span><span>${esc(name(p))} · ${NIV[p.l]}</span></header>${S.clock&&!done?'<div class="bar"><i id="tb"></i></div>':''}<h2>${esc(q.q)}</h2>${o.map(k=>`<button class="o ${done?k===0?'ok':k===a?'no':'':''}" data-o="${k}" ${done?'disabled':''}>${esc(q.o[k])}</button>`).join('')}${done?`<div class="big" style="font-size:24px" role="status">${ok?p.m.length>=S.goal?'¡Correcto! ¡Juntaste todas las medallas!':S.won?'¡Correcto! Ganaste la medalla.':'¡Correcto!':a===-1?'Se acabó el tiempo.':'No era esa.'}</div><button class="next" id="next">${ok&&p.m.length>=S.goal?'¡Ganaste! Ver resultado':'Seguir'}</button>`:''}`;
   clearInterval(tick);
   if(S.clock&&!done){const end=Date.now()+30000;tick=setInterval(()=>{const r=end-Date.now();if(r<=0)answer(-1);else $('tb').style.width=r/300+'%'},200)}}
  if(!d.open)d.showModal();
@@ -747,12 +900,12 @@ function drawQ(){
 }
 function answer(a){
  if(S.ph!=='q'||S.q.a!==null)return;const p=me();S.q.a=a;p.tot++;S.won=false;
- if(a===0){p.ok++;S.st++;if(!S.q.fin&&!p.m.includes(S.q.c)){p.m.push(S.q.c);S.won=true}}
+ if(a===0){p.ok++;S.st++;if(S.q.med&&!p.m.includes(S.q.c)){p.m.push(S.q.c);S.won=true}}
  save();draw();
 }
 function next(){
  const ok=S.q.a===0,p=me();
- if(ok&&(S.q.fin||p.m.length>=S.goal)){S.ph='win';save();return draw()}
+ if(ok&&p.m.length>=S.goal){S.ph='win';save();return draw()}
  S.die=0;S.q=null;S.ph='roll';S.again=ok&&S.st<(S.goal===3?2:3);
  if(!S.again){S.t=(S.t+1)%S.ps.length;S.st=0}
  save();draw();
@@ -761,14 +914,14 @@ function next(){
 function roll(){
  if(busy||S.ph!=='roll')return;
  if(me().m.length>=S.goal){S.ph='win';save();return draw()}
- const f=1+rnd(6);let k=calm?0:8;busy=true;draw();
+ const P0=me().pos,caras=[1,2,3,4,5,6].filter(d=>T[(P0+N-d)%N]!==T[(P0+d)%N]),f=caras[rnd(caras.length)];let k=calm?0:8;busy=true;draw();
  const go=()=>{if(k-->0){S.die=1+rnd(6);drawBoard();setTimeout(go,70)}else{S.die=f;busy=false;S.ph='move';save();draw()}};go();
 }
 function move(d){
  if(busy||S.ph!=='move')return;const p=me(),from=p.pos;let k=0;const n=S.die;
  busy=true;p.pos=(from+d*n+N)%N;p.v=from;draw();
  const go=()=>{if(k<n&&!calm){k++;p.v=(from+d*k+N)%N;drawBoard();setTimeout(go,190)}
-  else{delete p.v;busy=false;const c=T[p.pos];if(c<6)ask(c);else{S.ph=c===6?'pick':'roll';if(c===7){S.again=true;S.die=0}save();draw()}}};
+  else{delete p.v;busy=false;const c=T[p.pos];if(c<6)ask(c,MED(p.pos));else{S.ph=c===6?'pick':'roll';if(c===7){S.again=true;S.die=0}save();draw()}}};
  setTimeout(go,150);
 }
 document.addEventListener('click',e=>{
@@ -780,7 +933,7 @@ document.addEventListener('click',e=>{
  else if(b.id==='roll')roll();
  else if(d.m)move(+d.m);
  else if(d.i)move((me().pos+S.die)%N===+d.i?1:-1);
- else if(d.c)ask(+d.c);
+ else if(d.c)ask(+d.c,true);
  else if(d.o)answer(+d.o);
  else if(b.id==='next')next();
  else if(b.id==='again'){S.ph='setup';save();draw()}
